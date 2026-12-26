@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe-Proof Auditor — Catch the dunks yourself.</title>
+  <meta name="description" content="Vibe-Proof Auditor is an Agent Skill that audits vibe-coded projects for production readiness. 131 scored checks across ten categories, with a path and proof for every row.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pedroknigge.github.io/vibe-proof-auditor/">
+  <meta property="og:site_name" content="Vibe-Proof Auditor">
+  <meta property="og:title" content="Vibe-Proof Auditor — Catch the dunks yourself.">
+  <meta property="og:description" content="An Agent Skill that audits vibe-coded projects for production readiness. 131 scored checks, evidence for every row, and a verdict the validator recomputes.">
+  <meta property="og:image" content="https://pedroknigge.github.io/vibe-proof-auditor/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vibe-Proof Auditor — Catch the dunks yourself.">
+  <meta name="twitter:description" content="An Agent Skill that audits vibe-coded projects for production readiness. 131 scored checks, evidence for every row, and a verdict the validator recomputes.">
+  <meta name="twitter:image" content="https://pedroknigge.github.io/vibe-proof-auditor/assets/og.png">
+  <link rel="canonical" href="https://pedroknigge.github.io/vibe-proof-auditor/">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vibe-Proof Auditor",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform",
+  "softwareVersion": "1.3.2",
+  "description": "An Agent Skill that audits vibe-coded projects for production readiness with 131 scored checks across ten categories, a path and proof for every row, and a validator that recomputes scores and the verdict.",
+  "downloadUrl": "https://github.com/pedroknigge/vibe-proof-auditor",
+  "license": "https://opensource.org/license/mit",
+  "author": {
+    "@type": "Person",
+    "name": "Pedro Knigge",
+    "url": "https://github.com/pedroknigge"
+  },
+  "sameAs": [
+    "https://github.com/pedroknigge/vibe-proof-auditor",
+    "https://skills.sh/b/pedroknigge/vibe-proof-auditor"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Vibe-Proof Auditor home">
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M8.4 12.3l2.4 2.4 4.8-5.3" fill="none" stroke="#3291ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="brand__name">Vibe-Proof Auditor</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#why">Why</a>
+        <a href="#proof">Proof</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#compare">Compare</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Start</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__end">
+        <a class="nav__gh" href="https://github.com/pedroknigge/vibe-proof-auditor">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--white btn--sm" href="#start">Install</a>
+        <button class="nav__menu" type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav__mobile" id="mobile-menu" hidden>
+      <a href="#why">Why</a>
+      <a href="#proof">Proof</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#compare">Compare</a>
+      <a href="#how">How it works</a>
+      <a href="#start">Start</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/pedroknigge/vibe-proof-auditor">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"><div class="hero__grid"></div><div class="hero__glow"></div></div>
+      <div class="wrap hero__inner">
+        <a class="pill" href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/CHANGELOG.md"><span class="dot dot--blue"></span>Vibe-Proof Auditor 1.3.2 is out <span class="pill__arrow" aria-hidden="true">→</span></a>
+        <h1 class="hero__title"><span>Catch the dunks yourself.</span> <span class="dim">With receipts.</span></h1>
+        <p class="hero__lead">People roast vibe-coded apps in public — weak auth, secrets in git, tests that only cover the demo. Vibe-Proof Auditor turns those critiques into 131 scored checks and has your coding agent walk the tree, row by row, path by path.</p>
+        <div class="hero__actions">
+          <button class="btn btn--white btn--lg" type="button" data-copy="npx skills add pedroknigge/vibe-proof-auditor -g -y">
+            <span class="btn__cmd">Install the auditor</span>
+            <span class="copy-label">Copy</span>
+          </button>
+          <a class="btn btn--outline btn--lg" href="#proof">See the proof <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero__meta">Agent Skill for 70+ coding agents <span>·</span> Python 3.9+ standard library <span>·</span> MIT licensed</p>
+
+        <div class="hero-panel report-panel">
+          <input class="sr-input" type="radio" name="report-view" id="view-evidence" checked>
+          <input class="sr-input" type="radio" name="report-view" id="view-dunks">
+          <div class="hero-panel__bar">
+            <span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="hero-panel__title">vibe-proof-audit-report.md</span>
+            <div class="report-switch" role="group" aria-label="Report view">
+              <label for="view-evidence">Evidence</label><label for="view-dunks">Why this dunks</label>
+            </div>
+            <span class="badge badge--red report-badge"><span class="dot dot--red"></span>BLOCKED FOR PRODUCTION</span>
+          </div>
+
+          <div class="report-state report-state--evidence">
+            <div class="hero-panel__body">
+              <div class="hero-panel__code">
+                <div class="panel-label"><span>findings · ForgeBoard worked example</span><span>Path + proof</span></div>
+                <div class="req-list">
+                  <div class="req"><code class="req__id">idor</code><span><strong>Fail</strong> · <code>app/api/tasks/[id]/route.ts</code><br>GET/PATCH/DELETE by id, no <code>org_id</code></span><span class="badge badge--red">critical</span></div>
+                  <div class="req"><code class="req__id">rls-open</code><span><strong>Fail</strong> · <code>supabase/migrations/0001_init.sql</code><br>no <code>ENABLE ROW LEVEL SECURITY</code></span><span class="badge badge--red">critical</span></div>
+                  <div class="req"><code class="req__id">isolation-tests</code><span><strong>Fail</strong> · <code>__tests__/</code><br>no test where user A is denied user B's task</span><span class="badge badge--red">critical</span></div>
+                </div>
+                <div class="report-line report-line--bad">✕ Two applicable absolute gates fail: Critical security and Testing.</div>
+              </div>
+              <div class="hero-panel__stream">
+                <div class="panel-label"><span>report header</span><span>validator checked</span></div>
+                <div class="score-row">
+                  <span class="score-value">5.9</span><span class="score-of">/ 10</span>
+                  <span class="badge badge--red">BLOCKED</span>
+                </div>
+                <div class="verdict-lines">
+                  <div><span>Evidence coverage</span><strong>99%</strong></div>
+                  <div><span>Critical security gate</span><span class="fail">Fail</span></div>
+                  <div><span>Testing gate</span><span class="fail">Fail</span></div>
+                  <div><span>Error handling gate</span><span class="pass">Pass</span></div>
+                  <div><span>Environment isolation gate</span><span class="pass">Pass</span></div>
+                </div>
+                <div class="report-ci"><span class="dot dot--blue"></span>Validator recomputes the math from the ledger.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="report-state report-state--dunks">
+            <div class="hero-panel__body hero-panel__body--single">
+              <div class="dunk">
+                <div class="dunk__head"><span class="badge badge--red">P0</span><span class="dunk__title">Anyone can open someone else's task.</span></div>
+                <p>The API loads a task by <code>id</code> and never checks org. A logged-in user can read and edit another org's row. Tell the model: filter every task/comment query by <code>org_id</code> from the verified session, enable RLS with the same rule, private bucket + signed URLs.</p>
+              </div>
+              <div class="dunk">
+                <div class="dunk__head"><span class="badge badge--red">P0</span><span class="dunk__title">You never proved user A can't see user B.</span></div>
+                <p>Happy-path tests exist. There is no test with two orgs. Seniors will say you only tested the demo. Tell the model: two seeded orgs; A gets 403/404 on B's GET/PATCH/DELETE; fail CI if that fails.</p>
+              </div>
+              <div class="dunk">
+                <div class="dunk__head"><span class="badge badge--amber">P1</span><span class="dunk__title">Six months later, who maintains <code>sync.ts</code>?</span></div>
+                <p>The 912-line dump is the handoff dunk: a stranger's rational move is to rebuild it. Tell the model: split realtime/cache/billing and add a critical-path walkthrough.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-panel__foot"><span>every scored row has a path and proof</span><span>same audit, two voices</span><span>evidence &gt; opinion</span></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="stat__value">131</span><span class="stat__label">scored items in the ledger</span></div>
+          <div class="stat"><span class="stat__value">10</span><span class="stat__label">weighted categories</span></div>
+          <div class="stat"><span class="stat__value">4</span><span class="stat__label">absolute production gates</span></div>
+          <div class="stat"><span class="stat__value">70+</span><span class="stat__label">coding agents it installs into</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Why</span>
+          <div class="sec-head__row">
+            <h2>The dunks repeat every week.</h2>
+            <div class="sec-head__lead">
+              <p>Auth that only lives in <code>localStorage</code>. Tests that cover the demo. Secrets in git. IDOR because the UI “hides” the button. A 900-line <code>utils.ts</code> that “the model wrote.”</p>
+              <p>Those threads already named the failure modes. This skill is that list, pointed at your tree. You do not memorize it: the agent walks the checklist, scores with evidence, and writes the report.</p>
+              <p>Shipping is the easy part. Six months later, when someone who did not write it has to change it, is the rest of the test. That is in the checklist too.</p>
+            </div>
+          </div>
+        </div>
+        <div class="principles">
+          <div class="card principle">
+            <span class="eyebrow">Evidence &gt; opinion</span>
+            <h3>Demo-works is not Pass.</h3>
+            <p>Every scored row carries a path and proof — or N/A with a reason when the surface does not exist. A grep hit or absence alone is not proof. The validator recomputes scores, coverage and the verdict from the ledger.</p>
+          </div>
+          <div class="card principle">
+            <span class="eyebrow">Two readers</span>
+            <h3>Same audit. Two voices.</h3>
+            <p>A senior gets paths, marks, gates, and a copy-paste fix prompt. A vibe coder gets <strong>Why this dunks</strong>: what shipped, what would get screenshot-quoted, and the smallest thing to tell the model.</p>
+          </div>
+          <div class="card principle">
+            <span class="eyebrow">Six months later</span>
+            <h3>Shipped is not finished.</h3>
+            <p>Maintainability, stranger handoff and a maintenance policy sit in the checklist with everything else. A repo that only its first chat session understands is a finding, not a footnote.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Proof</span>
+          <div class="sec-head__row">
+            <h2>The report writes itself. The validator checks the math.</h2>
+            <div class="sec-head__lead">
+              <p>ForgeBoard is the worked example that ships with the repo: a fictional multi-tenant task app. The audit found two failed absolute gates, a <strong>5.9 / 10</strong> overall score and <strong>99%</strong> evidence coverage.</p>
+              <p>Every finding points at a file and a line of proof. The HTML report is a styled twin of the markdown; the validator is what makes the numbers trustworthy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="gate-proof">
+          <div class="card terminal">
+            <div class="terminal-bar"><span class="window-dots" aria-hidden="true"><span></span><span></span><span></span></span><span>vibe-proof this repo</span><span class="badge badge--red">BLOCKED</span></div>
+            <pre tabindex="0" aria-label="Audit commands and report header"><code>$ npx skills add pedroknigge/vibe-proof-auditor -g -y
+$ /vibe-proof-auditor
+snapshot   stack · tests · secrets · deps · CI · env · docs
+checklist  131 scored items · 10 categories
+reports    vibe-proof-audit-report.md
+           vibe-proof-audit-report.json
+           vibe-proof-audit-report.html
+
+$ python3 -m vibe_proof_auditor.validate_report ...
+Overall Score: 5.9 / 10
+Evidence coverage: 99%
+Status: BLOCKED FOR PRODUCTION
+<span class="err">Stage note: Not expected. Do not ship.</span></code></pre>
+          </div>
+          <div class="card note-card">
+            <span class="eyebrow">What you can expect</span>
+            <p><strong>Every scored row is accounted for.</strong> A current-version report includes a Checklist evidence row for every item, and the validator reconciles it with the mark census.</p>
+            <p><strong>Missing proof has its own mark.</strong> <code>insufficient evidence</code> never counts as a Pass and is excluded from the category ratio, but it does count in Evidence coverage.</p>
+            <p><strong>Absence of a finding is not a promise.</strong> The validator checks report math and item coverage. It does not independently verify the audited code.</p>
+            <p><strong>Quick mode gives no verdict.</strong> Triage with the top five gaps is useful; it never prints scores, gates or READY. A formal verdict needs Deep.</p>
+          </div>
+        </div>
+        <p class="section-note">Read the <a href="example-report.html">worked ForgeBoard report</a> (historical example, kept for the formula) or the <a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/example-report.md">markdown source</a>. The current 131-item inventory is in <a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/checklist.md">references/checklist.md</a>; verdicts live only in <a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/gates.md">references/gates.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Inside the checklist</span>
+          <div class="sec-head__row">
+            <h2>Ten categories. One weighted score.</h2>
+            <div class="sec-head__lead">
+              <p>Every scored row lives in the versioned checklist. Each category has a weight that feeds the overall score, and critical floors cap a category when a critical applicable row fails.</p>
+              <p>Rows that do not apply to the product type are marked N/A with a reason. A CLI is not graded on browser CSP; a SaaS with tenants is graded on datastore rules.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cat-grid">
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">01</span><span class="cat-card__weight">×2.0</span></div>
+            <h3>Security</h3>
+            <p>Secrets, server-side auth, password hashing, IDOR, RLS, input validation, uploads, rate limits.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">02</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Comprehension</h3>
+            <p>Can a stranger trace the critical path from the repo alone, or only from the chat history?</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">03</span><span class="cat-card__weight">×1.5</span></div>
+            <h3>Testing</h3>
+            <p>Behavior proof, edge and error paths, CI signal, and the two-user isolation test.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">04</span><span class="cat-card__weight">×1.3</span></div>
+            <h3>Architecture</h3>
+            <p>Ownership, state, aggregates, complete protocol steps, no covert recursion or micro-system patchwork.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">05</span><span class="cat-card__weight">×1.3</span></div>
+            <h3>Maintainability</h3>
+            <p>God files, stranger handoff, maintenance policy, change safety net.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">06</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Error handling</h3>
+            <p>Swallowed errors, stack traces shown to users, missing retries and user-facing states.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">07</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Performance</h3>
+            <p>N+1 queries, indexes, bounded buffers and queues, slow-network behavior.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">08</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Dependencies</h3>
+            <p>Lockfile, audit in CI, no hallucinated packages, least-privilege keys.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">09</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Process / environments</h3>
+            <p>Staging, rollback and restore, health checks, restart policy, plan limits, alert routing.</p>
+          </div>
+          <div class="card cat-card">
+            <div class="cat-card__top"><span class="cat-card__num">10</span><span class="cat-card__weight">×1.0</span></div>
+            <h3>Product / scope</h3>
+            <p>Who it is for, user evidence, scope honesty, landing page vs. shipped product.</p>
+          </div>
+        </div>
+        <p class="section-note"><strong>Extras stay out of the overall:</strong> handoff readiness, data model / migrations, docs, mobile / responsive, accessibility and observability. <strong>Conditional rows</strong> are N/A only when the surface does not exist: password reset, backups, indexes, deploy envs, UI states and more. Full rules in <a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/scoring.md">references/scoring.md</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">What it adds</span>
+          <div class="sec-head__row">
+            <h2>A checklist you can hold a model to.</h2>
+            <div class="sec-head__lead">
+              <p>A checklist in your prompt asks the model to grade its own homework. Vibe-Proof Auditor gives the agent a versioned inventory, a proof format and a validator that refuses sloppy arithmetic.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="table-card__head"><span>What you get</span><span class="tag">prompt checklist vs Vibe-Proof Auditor</span></div>
+          <table class="compare-table">
+            <thead><tr><th scope="col"><span class="sr-only">Capability</span></th><th scope="col">Prompt checklist</th><th scope="col">Vibe-Proof Auditor</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">List lives in the repo, not the chat</th><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Versioned 131-row inventory with IDs</th><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Path and proof for every scored row</th><td><span class="dash">by hand</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Recomputes scores, floors and verdict</th><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">N/A matrix per product type</th><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Plain-language Why this dunks for P0s</th><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Hands the fix prompt to agy, grok, claude or cursor</th><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+              <tr><th scope="row">Proves the code has no bugs</th><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-note">Use <strong>Deep</strong> when a production verdict matters. Say “quick” or “rápido” for triage: snapshot plus the top five evidence-backed gaps, at most 15 reads, with no scores and no production gates. File count does not switch modes.</p>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">How it works</span>
+          <div class="sec-head__row">
+            <h2>From snapshot to hardening.</h2>
+            <div class="sec-head__lead">
+              <p>Point it at a project path. Deep is the default, and it fans out across categories when the host can spawn parallel agents. The coordinator merges once and applies the verdict once.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flow" id="flow">
+          <div class="card flow-card">
+            <span class="eyebrow">01 · Snapshot</span>
+            <h3>Read the real tree.</h3>
+            <p>Stack, tests, secrets, dependencies, CI, env example, docs. Run the test command and capture exit codes. A missing tool becomes <code>insufficient evidence</code>.</p>
+            <span class="badge badge--blue">filesystem + git</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="card flow-card">
+            <span class="eyebrow">02 · Audit</span>
+            <h3>Mark every row.</h3>
+            <p>Each scored item gets a path and short proof — or N/A with its reason. Every Fail and Partial traces to an observable outcome. Children do not write verdicts.</p>
+            <span class="badge badge--blue">131 rows</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="card flow-card">
+            <span class="eyebrow">03 · Validate</span>
+            <h3>Prove the arithmetic.</h3>
+            <p>The report writes markdown, JSON and a styled HTML twin. The validator reconciles the item ledger, mark census, coverage, critical floors and verdict.</p>
+            <span class="badge badge--green">validator exit 0</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="card flow-card">
+            <span class="eyebrow">04 · Harden</span>
+            <h3>Send the fix prompt.</h3>
+            <p>Say “harden with agy”. The report’s Remediation Prompt runs through <code>agy</code>, <code>grok</code>, <code>claude</code> or <code>cursor</code>. The auditor edits your app only when you ask.</p>
+            <span class="badge badge--amber">agy · grok · claude · cursor</span>
+          </div>
+        </div>
+        <div class="human-grid">
+          <div class="card human-card human-card--agent">
+            <span class="eyebrow">What the validator checks</span>
+            <h3>The ledger adds up.</h3>
+            <ul>
+              <li>every scored item appears once, in checklist order</li>
+              <li>Pass + Partial + Fail + insufficient evidence = applicable count</li>
+              <li>critical Fail floors cap Security at 4, Testing and Error handling at 6</li>
+              <li>verdict and stage note follow the rules in gates.md</li>
+            </ul>
+          </div>
+          <div class="card human-card human-card--human">
+            <span class="eyebrow">What it never pretends</span>
+            <h3>It is not a code prover.</h3>
+            <ul>
+              <li>it does not independently verify the audited code</li>
+              <li>a claim in a README is not proof of an operational control</li>
+              <li>human-interview rows are not gates and never score</li>
+              <li>mode changes the stage note, never the gates or floors</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">Start</span>
+          <div class="sec-head__row">
+            <h2>Install once. Then just ask.</h2>
+            <div class="sec-head__lead">
+              <p>The Skills CLI links the auditor into every coding agent it finds — Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI and 70+ more. No Node? Use the shell installer or copy the folder.</p>
+            </div>
+          </div>
+        </div>
+        <div class="start-grid">
+          <ol class="steps">
+            <li><span class="step__num">01</span><div><h3>Install.</h3><p>One command for all projects. Antigravity often needs the two extra agent flags below, or <code>./install.sh</code>.</p><div class="step-command">npx skills add pedroknigge/vibe-proof-auditor -g -y</div></div></li>
+            <li><span class="step__num">02</span><div><h3>Run the audit.</h3><p>In your agent, inside the project. Deep is the default. Say “quick” for triage only.</p><div class="step-command">/vibe-proof-auditor</div></div></li>
+            <li><span class="step__num">03</span><div><h3>Validate the report.</h3><p>The validator recomputes the math, coverage and verdict from the ledger.</p><div class="step-command">python3 -m vibe_proof_auditor.validate_report ./vibe-proof-audit-report.md --json ./vibe-proof-audit-report.json</div></div></li>
+            <li><span class="step__num">04</span><div><h3>Harden, if asked.</h3><p>Preview the extracted Remediation Prompt, or run it through a supported harness.</p><div class="step-command">python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md --dry-run</div></div></li>
+          </ol>
+          <div class="card code-card">
+            <div class="card-bar"><span class="card-bar__dot"></span><span class="card-bar__title">Install · AGY · validate</span><span class="tag">v1.3.2</span></div>
+            <pre tabindex="0" aria-label="Install and validate commands"><code># all agents the Skills CLI finds
+npx skills add pedroknigge/vibe-proof-auditor -g -y
+
+# Antigravity (agy) often needs explicit agents
+npx skills add pedroknigge/vibe-proof-auditor -g -y \
+  -a antigravity -a antigravity-cli
+# or close the gap without Node:
+./install.sh
+
+# in your agent: /vibe-proof-auditor
+# then validate the math:
+python3 -m vibe_proof_auditor.validate_report \
+  ./vibe-proof-audit-report.md \
+  --json ./vibe-proof-audit-report.json</code></pre>
+            <p class="card-note">Python 3.9+ for the validator, renderer and harden CLI. No pip packages. The renderer is standard library only.</p>
+          </div>
+        </div>
+        <div class="outputs">
+          <div class="card output-card">
+            <span class="eyebrow">Writes · Markdown</span>
+            <h3><code>vibe-proof-audit-report.md</code></h3>
+            <p>Header, executive summary, checklist evidence, mark census, production gates, findings, category detail, Why this dunks, remediation and the copy-paste prompt.</p>
+          </div>
+          <div class="card output-card">
+            <span class="eyebrow">Writes · JSON</span>
+            <h3><code>vibe-proof-audit-report.json</code></h3>
+            <p>Computed scores, coverage, gates and findings. Feed it to <code>compare_eval --baseline</code> to report only new Fail rows. Add <code>--sarif</code> when asked.</p>
+          </div>
+          <div class="card output-card">
+            <span class="eyebrow">Writes · HTML</span>
+            <h3><code>vibe-proof-audit-report.html</code></h3>
+            <p>A styled twin of the markdown, opened only on an interactive TTY. It presents the report; it does not score anything on its own.</p>
+          </div>
+        </div>
+        <p class="section-note">Say <code>baseline</code> with an existing report JSON to diff a new audit against it, or <code>professional</code> for a sober <strong>Why this matters</strong> section instead of <strong>Why this dunks</strong>. Other invocations the skill recognizes: “vibe-proof this repo”, “auditar proyecto”, “listo para prod”, “production checklist”.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow">FAQ</span>
+          <div class="sec-head__row">
+            <h2>Questions, answered.</h2>
+            <div class="sec-head__lead"><p>The limits and the guarantees, in one place.</p></div>
+          </div>
+        </div>
+        <div class="faq">
+          <div class="faq__list">
+            <details class="faq__item" name="faq" open><summary><span>What do I type?</span><span class="faq__sign" aria-hidden="true"></span></summary><p><code>/vibe-proof-auditor</code> and a project path — or phrases like “vibe-proof this repo”, “auditar proyecto”, “listo para prod”, “production checklist”. The agent runs the workflow and writes the reports.</p></details>
+            <details class="faq__item" name="faq"><summary><span>Does it change my code?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>No during the audit. It writes <code>vibe-proof-audit-report.md</code>, <code>.json</code> and, on an interactive TTY, <code>.html</code> at the project root. It edits the target repo only on an explicit harden request, such as “harden with agy”.</p></details>
+            <details class="faq__item" name="faq"><summary><span>Deep vs. Quick — what is the difference?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Deep is the default: full checklist, path and proof for every scored row, scores, gates and verdict. It can fan out across categories when the host can spawn parallel agents. Quick only runs when you say “quick” or “rápido”: snapshot plus the top five evidence-backed gaps, at most 15 reads, and no scores, gates or READY. File count does not switch modes.</p></details>
+            <details class="faq__item" name="faq"><summary><span>Does the validator prove my code is safe?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>No. It recomputes scores and checks that the item ledger, mark census, critical floors, coverage and verdict agree. It does not independently verify the audited code. A weak proof gives weak evidence; keep your tests and review.</p></details>
+            <details class="faq__item" name="faq"><summary><span>How are scores and verdicts calculated?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Pass = 1, Partial = 0.5, Fail = 0. N/A is excluded; <code>insufficient evidence</code> is excluded from the category ratio but counted in Evidence coverage. A critical applicable Fail caps Security at 4 and Testing or Error handling at 6. Any failed applicable absolute gate means <code>BLOCKED FOR PRODUCTION</code>; otherwise the overall, coverage and category floors pick <code>NEEDS HARDENING</code> or <code>READY</code>.</p></details>
+            <details class="faq__item" name="faq"><summary><span>Which product types does it know?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Nine product-type profiles drive the N/A matrix: <code>saas-multi-tenant</code>, <code>saas-single-user</code>, <code>cli</code>, <code>library</code>, <code>static-site</code>, <code>skill/docs</code>, <code>mobile</code>, <code>infra</code> and <code>agent-harness</code>. A docs-only skill with no runtime is still audited as <code>skill/docs</code>; a skill that ships scripts and tests is audited and its runtime contract is scored.</p></details>
+            <details class="faq__item" name="faq"><summary><span>How do I fix the findings?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>The report ends with prioritized remediation and a copy-paste Remediation Prompt. Run <code>python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md</code> to execute it through Antigravity (<code>agy</code>), or pass <code>--adapter grok|claude|cursor</code>. Add <code>--dry-run</code> to print it without running anything.</p></details>
+            <details class="faq__item" name="faq"><summary><span>How do I update it?</span><span class="faq__sign" aria-hidden="true"></span></summary><p><code>npx skills update vibe-proof-auditor -g -y</code> (or update every installed skill with <code>npx skills update -g -y</code>). After a Skills CLI update, run <code>./install.sh</code> again to refresh the direct AGY <code>demo-skill</code> fixture copies.</p></details>
+            <details class="faq__item" name="faq"><summary><span>What does it need?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>A filesystem, shell, git and Python 3.9+. <code>rg</code> is recommended for Deep security searches. The renderer uses only the standard library. CI runs on macOS and Ubuntu matrices for Python 3.9–3.12. MIT licensed.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="install">
+      <div class="wrap">
+        <div class="cta-card">
+          <div class="cta-card__grid" aria-hidden="true"></div><div class="cta-card__glow" aria-hidden="true"></div>
+          <h2>Catch the dunks yourself.<br><span class="dim">Before someone else does.</span></h2>
+          <p>Install Vibe-Proof Auditor. Point your agent at the repo. Get the evidence, the verdict, and the prompt that fixes them.</p>
+          <div class="cta-card__actions">
+            <button class="btn btn--white btn--lg" type="button" data-copy="npx skills add pedroknigge/vibe-proof-auditor -g -y">
+              <span class="btn__cmd">Install the auditor</span>
+              <span class="copy-label">Copy</span>
+            </button>
+            <a class="btn btn--outline btn--lg" href="https://github.com/pedroknigge/vibe-proof-auditor#readme">Read the docs <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="cta-card__meta">1.3.2 <span>·</span> MIT licensed <span>·</span> Python 3.9+ standard library</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="Vibe-Proof Auditor home">
+            <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8.4 12.3l2.4 2.4 4.8-5.3" fill="none" stroke="#3291ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="brand__name">Vibe-Proof Auditor</span>
+          </a>
+          <p>The roast list, pointed at your tree.</p>
+          <span class="status"><span class="dot dot--blue"></span>1.3.2</span>
+        </div>
+        <div class="footer__cols">
+          <div><p class="footer__title">Product</p><a href="#why">Why</a><a href="#proof">Proof</a><a href="#checklist">Checklist</a><a href="#compare">Compare</a></div>
+          <div><p class="footer__title">Docs</p><a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/README.md">README</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/checklist.md">Checklist</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/scoring.md">Scoring</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/gates.md">Gates</a></div>
+          <div><p class="footer__title">Project</p><a href="https://github.com/pedroknigge/vibe-proof-auditor">GitHub</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/releases">Releases</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/issues">Issues</a><a href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/LICENSE">License</a></div>
+          <div><p class="footer__title">More</p><a href="#start">Start</a><a href="#faq">FAQ</a><a href="example-report.html">Worked report</a><a href="llms.txt">For AI agents</a></div>
+        </div>
+      </div>
+      <div class="footer__bottom"><span>© 2026 Pedro Knigge. MIT licensed.</span><span class="footer__bottom-right"><span class="mono-muted">Evidence &gt; opinion.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></span></div>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="copy-status" aria-live="polite"></div>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

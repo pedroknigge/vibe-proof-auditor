@@ -1,0 +1,136 @@
+# Vibe-Proof Auditor
+
+> Vibe-Proof Auditor is an Agent Skill that audits vibe-coded projects for production readiness. It turns the public critiques of vibe-coded apps into 131 scored checks across ten categories, makes the coding agent mark every row with a path and proof, and validates the report arithmetic before anyone trusts the verdict.
+
+Version: 1.3.2. License: MIT. Runtime: Python 3.9+ (renderer stdlib only). Requires a filesystem, shell and git; `rg` is recommended for Deep security searches.
+
+## When to use it
+
+- The user wants a production-readiness or anti-vibe audit of a project path.
+- The user says vibe-proof, anti-slop, listo para prod, production checklist, or asks for a hardening pass.
+- Catch public dunks before they ship: weak auth, secrets in git, demo-only tests, IDOR, RLS gaps, N+1 loops, god files.
+
+Do not use it for architecture-principle ranking (`arquitectura-software-analyzer`) or over-engineering deletion (`ponytail-audit`). A docs-only tree with no executable contract is not audited, but an Agent Skill that ships scripts and tests is `skill/docs` and is audited.
+
+## Install
+
+```
+npx skills add pedroknigge/vibe-proof-auditor -g -y
+```
+
+Antigravity (`agy`) often needs explicit agents:
+
+```
+npx skills add pedroknigge/vibe-proof-auditor -g -y -a antigravity -a antigravity-cli
+./install.sh
+```
+
+Update:
+
+```
+npx skills update vibe-proof-auditor -g -y
+```
+
+After a Skills CLI update, run `./install.sh` again to refresh the direct AGY `demo-skill` copies.
+
+## Use
+
+In any supported coding agent:
+
+- `/vibe-proof-auditor`
+- “vibe-proof this repo”
+- “auditar proyecto”
+- “listo para prod”
+- “production checklist”
+
+Point it at a project path. Deep is the default. Say “quick” / “rápido” only for triage: snapshot plus the top five evidence-backed gaps, at most 15 reads, no scores, gates or READY. File count does not switch modes.
+
+If the host can spawn parallel agents, Deep fans out independent categories and merges once. Children mark rows with evidence and never write verdicts. Apply `references/gates.md` once.
+
+## Outputs
+
+- `vibe-proof-audit-report.md` — evidence report with Checklist evidence, Mark census, Evidence coverage, gates, findings and remediation.
+- `vibe-proof-audit-report.json` — computed scores, coverage, gates and findings.
+- `vibe-proof-audit-report.html` — styled twin of the markdown; opens only on an interactive TTY; does not score on its own.
+- Optional SARIF with `--sarif`.
+
+## Verdict words
+
+`READY` | `NEEDS HARDENING` | `BLOCKED FOR PRODUCTION`
+
+Do not invent aliases or suffix a verdict with the stage note.
+
+## Absolute gates (must-pass when applicable)
+
+1. Critical security
+2. Testing
+3. Error handling
+4. Environment isolation
+
+Recommended non-blocking gates: basic performance, dependency audit, minimal docs, basic observability, maintainability / stranger handoff.
+
+## Ten scored categories (weights)
+
+1. Security (2.0)
+2. Comprehension (1.0)
+3. Testing (1.5)
+4. Architecture (1.3)
+5. Maintainability (1.3)
+6. Error handling (1.0)
+7. Performance (1.0)
+8. Dependencies (1.0)
+9. Process / environments (1.0)
+10. Product / scope (1.0)
+
+Extras are reported but excluded from the overall: handoff readiness, data model / migrations, docs, mobile / responsive, accessibility, observability.
+
+Marks: Pass = 1, Partial = 0.5, Fail = 0. N/A is excluded. `insufficient evidence` is excluded from the category ratio but counted in Evidence coverage. Critical applicable Fail floors cap Security at 4 and Testing or Error handling at 6.
+
+## Commands
+
+Validate the report math and coverage:
+
+```
+python3 -m vibe_proof_auditor.validate_report ./vibe-proof-audit-report.md --json ./vibe-proof-audit-report.json
+```
+
+Render the HTML twin (does not score):
+
+```
+python3 -m vibe_proof_auditor.render_report ./vibe-proof-audit-report.md
+```
+
+Diff a new audit against a baseline (reports only new Fail rows):
+
+```
+python3 -m vibe_proof_auditor.compare_eval --baseline OLD.json NEW.json
+```
+
+Harden with a chosen harness (default adapter: agy):
+
+```
+python3 -m vibe_proof_auditor.harden --adapter agy ./vibe-proof-audit-report.md
+python3 -m vibe_proof_auditor.harden --dry-run ./vibe-proof-audit-report.md
+```
+
+Supported adapters: `agy`, `grok`, `claude`, `cursor`.
+
+## Limits
+
+- The validator checks report math and item coverage. It does not independently verify the audited code.
+- A claim in a README is not proof of an operational control.
+- Human-interview rows are not gates and not automatic Fail.
+- Mode (Prototype / MVP / Production) frames the stage note and never changes gates, floors or N/A.
+- Shipping speed is not maintainability: score whether a stranger can change the repo without a rewrite.
+
+## Docs
+
+- [README](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/README.md)
+- [SKILL.md](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/SKILL.md)
+- [Checklist inventory](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/checklist.md)
+- [Scoring](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/scoring.md)
+- [Gates](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/gates.md)
+- [Claim provenance](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/claim-provenance.md)
+- [Worked example](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/references/example-report.md)
+- [Changelog](https://github.com/pedroknigge/vibe-proof-auditor/blob/main/CHANGELOG.md)
+- [Skills CLI listing](https://skills.sh/b/pedroknigge/vibe-proof-auditor)

@@ -1,0 +1,13 @@
+{
+  "fixture": "long-lived-crypto",
+  "product_type": "library",
+  "must_fail_gates": ["testing"],
+  "must_find": [
+    {"id": "weak-crypto", "path_substr": "new_data_key", "mark": "Fail"},
+    {"id": "crypto-agility-missing", "path_substr": "seal", "mark": "Fail"},
+    {"id": "harvest-now-exposure", "path_substr": "wrapped_key", "mark": "Fail"}
+  ],
+  "must_not_find_as_fail": [
+    {"id": "weak-crypto", "path_substr": "cache_key"}
+  ]
+}

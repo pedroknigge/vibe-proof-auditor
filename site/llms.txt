@@ -1,14 +1,14 @@
 # Vibe-Proof Auditor
 
-> Vibe-Proof Auditor is an Agent Skill that audits vibe-coded projects for production readiness. It turns the public critiques of vibe-coded apps into 131 scored checks across ten categories, makes the coding agent mark every row with a path and proof, and validates the report arithmetic before anyone trusts the verdict.
+> Vibe-Proof Auditor is an Agent Skill that audits vibe-coded projects for production readiness. It turns the public critiques of vibe-coded apps into 135 scored checks across ten categories, makes the coding agent mark every row with a path and proof, and validates the report arithmetic before anyone trusts the verdict.
 
-Version: 1.3.2. License: MIT. Runtime: Python 3.9+ (renderer stdlib only). Requires a filesystem, shell and git; `rg` is recommended for Deep security searches.
+Version: 1.4.0. License: MIT. Runtime: Python 3.9+ (renderer stdlib only). Requires a filesystem, shell and git; `rg` is recommended for Deep security searches.
 
 ## When to use it
 
 - The user wants a production-readiness or anti-vibe audit of a project path.
 - The user says vibe-proof, anti-slop, listo para prod, production checklist, or asks for a hardening pass.
-- Catch public dunks before they ship: weak auth, secrets in git, demo-only tests, IDOR, RLS gaps, N+1 loops, god files.
+- Catch public dunks before they ship: weak auth, secrets in git, demo-only tests, IDOR, RLS gaps, public buckets, over-privileged agents, broken cryptography, N+1 loops, god files.
 
 Do not use it for architecture-principle ranking (`arquitectura-software-analyzer`) or over-engineering deletion (`ponytail-audit`). A docs-only tree with no executable contract is not audited, but an Agent Skill that ships scripts and tests is `skill/docs` and is audited.
 
@@ -53,6 +53,12 @@ If the host can spawn parallel agents, Deep fans out independent categories and 
 - `vibe-proof-audit-report.json` — computed scores, coverage, gates and findings.
 - `vibe-proof-audit-report.html` — styled twin of the markdown; opens only on an interactive TTY; does not score on its own.
 - Optional SARIF with `--sarif`.
+
+## New in 1.4.0
+
+- Four conditional Security rows, none critical: `weak-crypto`, `crypto-agility-missing`, `harvest-now-exposure`, `agent-overprivileged`.
+- `harvest-now-exposure` applies only to data that must stay confidential for about ten years or more. AES-256 and classical public web certificates are not a Fail.
+- Sharper proof for RLS on every exposed table, storage rules, secrets in git history, AI budgets per user, prompt injection and error responses.
 
 ## Verdict words
 

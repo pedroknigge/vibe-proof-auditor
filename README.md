@@ -11,7 +11,7 @@ npx skills add pedroknigge/vibe-proof-auditor -g -y
 [![skills.sh](https://skills.sh/b/pedroknigge/vibe-proof-auditor)](https://skills.sh/pedroknigge/vibe-proof-auditor)
 ![vibe-proof BLOCKED](assets/badge-blocked.svg)
 
-v1.3.2. Evidence-backed project audit with 131 scored items across ten categories, including auth lifecycle, secrets, authorization, failure recovery, concurrency, retries, data safety, test signal, deployment operations, and agent-harness cost. The validator checks report math and item coverage; it does not independently verify the audited code.
+v1.4.0. Evidence-backed project audit with 135 scored items across ten categories, including auth lifecycle, secrets, authorization, failure recovery, concurrency, retries, data safety, test signal, deployment operations, cryptography, agent privileges, and agent-harness cost. The validator checks report math and item coverage; it does not independently verify the audited code.
 
 ```
  __     _____ ____  _____
@@ -24,7 +24,7 @@ v1.3.2. Evidence-backed project audit with 131 scored items across ten categorie
      catch the dunks yourself
 ```
 
-The dunks are the same every week. Auth that only lives in `localStorage`. Tests that cover the demo. Secrets in git. IDOR because the UI "hides" the button. A 900-line `utils.ts` that "the model wrote." Those threads already named the failure modes. This skill is that list, pointed at your tree.
+The dunks are the same every week. Auth that only lives in `localStorage`. Tests that cover the demo. Secrets in git. IDOR because the UI "hides" the button. RLS on one table and not on the next. An agent with a shell it never needed. A 900-line `utils.ts` that "the model wrote." Those threads already named the failure modes. This skill is that list, pointed at your tree.
 
 You do not memorize it. The agent walks the checklist, scores with evidence, and writes the report. A senior still gets paths, marks, gates, and a copy-paste fix prompt. A vibe coder gets **Why this dunks**: what shipped, what would get screenshot-quoted, and the smallest thing to tell the model. Same audit. No dumbed-down scores.
 
@@ -103,7 +103,7 @@ Every Deep audit writes markdown + JSON at the project root (HTML opens only on 
 
 `vibe_proof_auditor/validate_report.py` recomputes the math. `--sarif` is optional. `vibe_proof_auditor/compare_eval.py --baseline` diffs new Fail rows. Say `professional` for a sober **Why this matters** section.
 
-The ForgeBoard worked report and `demo-skill` fixture are historical v1.0.1 examples. They do not demonstrate the v1.3.2 item ledger, rollback gate, auth-lifecycle rows, or operations checks.
+The ForgeBoard worked report and `demo-skill` fixture are historical v1.0.1 examples. They do not demonstrate the v1.4.0 item ledger, rollback gate, auth-lifecycle rows, or operations checks.
 
 Planted fixtures: `evals/`. Worked HTML: `docs/example-report.html`.
 
@@ -145,12 +145,14 @@ vibe-proof-auditor/
 │   ├── test_validate_report.py
 │   ├── test_export_and_eval.py
 │   ├── test_harden.py
-│   └── test_packaging.py
+│   ├── test_packaging.py
+│   └── test_site.py
+├── site/                         # GitHub Pages site and llms.txt
 ├── references/
-│   ├── checklist.md              # 131 scored items (only home)
+│   ├── checklist.md              # 135 scored items (only home)
 │   ├── gates.md                  # Verdicts and production gates
 │   ├── scoring.md                # Formula, weights, N/A matrix
-│   ├── security-deep.md          # Security grep playbook
+│   ├── security-deep.md          # Security grep playbook, crypto and agent privileges
 │   ├── testing-deep.md           # Test signal and reproducible E2E probes
 │   ├── reliability-deep.md       # Failure probes and rollback rehearsal
 │   ├── agent-harness-deep.md     # Task-level model cost and context probes

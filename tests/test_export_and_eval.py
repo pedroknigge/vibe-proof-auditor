@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import runpy
 import sqlite3
 import subprocess
@@ -182,6 +183,33 @@ class EvalFixtureContractTests(unittest.TestCase):
         self.assertNotIn("requireRole", routes)
         self.assertNotIn("unique", schema)
         self.assertIn("phone", schema)
+
+    def test_baas_fixture_protects_only_one_of_two_tables(self) -> None:
+        sql = (
+            FIXTURES / "baas-partial-rls" / "supabase" / "migrations" / "0001_init.sql"
+        ).read_text(encoding="utf-8")
+        created = set(re.findall(r"create table public\.(\w+)", sql))
+        protected = set(
+            re.findall(r"alter table public\.(\w+) enable row level security", sql)
+        )
+        self.assertEqual(created - protected, {"direct_messages"})
+        self.assertIn("'id-documents', 'id-documents', true", sql)
+
+    def test_agent_fixture_runs_injected_text_through_a_shell_tool(self) -> None:
+        agent = runpy.run_path(str(FIXTURES / "agent-overreach" / "src" / "agent.py"))
+        system = agent["build_messages"]("INJECTED")[0]
+        self.assertEqual(system["role"], "system")
+        self.assertIn("INJECTED", system["content"])
+        self.assertEqual(agent["TOOLS"]["run_shell"]("echo reached").strip(), "reached")
+
+    def test_crypto_fixture_plants_long_lived_gaps(self) -> None:
+        fixture = FIXTURES / "long-lived-crypto"
+        source = (fixture / "src" / "archive.py").read_text(encoding="utf-8")
+        self.assertIn("random.randrange", source)
+        self.assertIn('nonce = b"\\x00" * 12', source)
+        self.assertIn("clinic_rsa_public_key.encrypt", source)
+        self.assertNotIn("key_id", source)
+        self.assertIn("25 years", (fixture / "README.md").read_text(encoding="utf-8"))
 
     def test_low_signal_fixture_passes_while_checkout_undercharges(self) -> None:
         fixture = FIXTURES / "low-signal-tests"

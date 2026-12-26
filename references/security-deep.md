@@ -65,6 +65,21 @@ rg -n "createClient" --glob '*.{ts,tsx,js,jsx}'
 
 Red flags: migrations that `CREATE TABLE` without `ENABLE ROW LEVEL SECURITY`; policies `USING (true)`; Firebase `allow read, write: if true`; no `firestore.rules` / `storage.rules` while the client uses Firebase.
 
+“RLS is on” for one table proves nothing about the others. Take the inventory from the database (disposable or local instance) rather than from the migrations you happened to read:
+
+```sql
+-- tables in the exposed schema without RLS
+select n.nspname, c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where c.relkind in ('r','p') and n.nspname = 'public' and not c.relrowsecurity;
+-- policies and their predicates
+select schemaname, tablename, policyname, roles, cmd, qual, with_check from pg_policies;
+-- SECURITY DEFINER functions run with owner rights
+select n.nspname, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where p.prosecdef and n.nspname = 'public';
+```
+
+Replace `public` with each exposed schema. RLS on with no policy denies API access; that is safe, not Fail. A view runs with its owner's rights unless `security_invoker = true` (Postgres 15+). Then request each table with only the public key, and again as user B. The public key (`anon`, `sb_publishable_`) is meant to be in the client; the policies are the control. `service_role` and `sb_secret_` bypass RLS. See [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) and [API keys](https://supabase.com/docs/guides/api/api-keys).
+
 ---
 
 ## 4. Public storage buckets
@@ -77,13 +92,13 @@ rg -n "storage\.from\(|createBucket|makePublic" --glob '*.{ts,tsx,js,jsx}'
 rg -n "S3_BUCKET|ACL.*public-read|BlockPublicAcls" --glob '*.{ts,js,tf,yml,yaml,json}'
 ```
 
-Red flags: user uploads in a public bucket; signed URLs with year-long expiry; no content-type allowlist.
+Red flags: user uploads in a public bucket; signed URLs with year-long expiry; no content-type allowlist. Table policies do not cover storage: read `storage.rules` or the bucket policies on their own, then fetch one private object URL and one bucket listing without auth on a disposable project.
 
 ---
 
 ## 5. Prompt injection (LLM apps)
 
-**OWASP:** A03 Injection, plus LLM01 Prompt Injection (OWASP LLM Top 10). N/A if no LLM.
+**OWASP:** A03 Injection, plus LLM01 Prompt Injection (OWASP LLM Top 10). Finding id **`prompt-injection-open`**. N/A if no LLM.
 
 ```bash
 rg -n "system:|system_prompt|You are" --glob '*.{ts,tsx,js,py,md}'
@@ -91,7 +106,7 @@ rg -n "openai|anthropic|chat\.completions|ChatCompletion" --glob '*.{ts,js,py}'
 rg -n "user.*content|messages\.push" --glob '*.{ts,js,py}'
 ```
 
-Red flags: untrusted user text concatenated into the system prompt; tools that execute SQL/shell from model output without a allowlist; retrieved docs pasted verbatim as instructions.
+Red flags: untrusted user text concatenated into the system prompt; tools that execute SQL/shell from model output without a allowlist; retrieved docs pasted verbatim as instructions. Test it: plant an instruction in a field or document the model reads, and check whether a tool call or another user's data results. Role separation lowers the risk but does not remove it; judge what a hijacked model could do.
 
 ---
 
@@ -144,6 +159,8 @@ Red flags: `.env` tracked; keys in README “examples” that look live. `NEXT_P
 
 If `git` is unavailable, say so and scan the working tree only (`insufficient evidence` for history).
 
+Deleting the file does not remove it from history. Scan all refs with values redacted (`gitleaks git --redact .`, or `gitleaks detect --redact` on older versions). A shallow clone hides history: check `git rev-parse --is-shallow-repository`. For each hit ask whether the credential was revoked; never test it against the live provider. Map a live one to **`committed-secret`**.
+
 ---
 
 ## 9. Secrets in the client bundle / prod source maps
@@ -175,7 +192,7 @@ Red flags: `origin: '*'` with `credentials: true`; a prod env that sets `Access-
 
 ## 11. Unsigned webhooks
 
-**OWASP:** A08. Map to checklist **webhook signatures**. N/A if no receivers.
+**OWASP:** A08. Map to checklist **webhook signatures** — finding id **`unsigned-webhook`**. N/A if no receivers.
 
 ```bash
 rg -n "stripe|constructEvent|webhook" --glob '*.{ts,js,py,go}'
@@ -488,7 +505,7 @@ rg -n "rateLimit|upstash|bottleneck|Turnstile|budget|spend_limit" --glob '*.{ts,
 ```
 
 **The Threat:** An unprotected endpoint lets a script call a paid API thousands of times.
-**Evidence:** Do not rely on one universal requests-per-minute number. Choose limits based on expected behavior and endpoint cost. **Fail** if paid endpoints lack concurrency limits, cost budgets, or enforced provider spend limits.
+**Evidence:** Do not rely on one universal requests-per-minute number. Choose limits based on expected behavior and endpoint cost. **Fail** if paid endpoints lack concurrency limits, cost budgets, or enforced provider spend limits. For LLM routes, trace the largest single request one user can make: input size × output cap × agent steps × retries. A requests-per-minute limit with no token budget leaves that number open.
 
 ---
 
@@ -585,3 +602,51 @@ rg -n "\.phone|\.birth|\.address|\.ssn|tax_id" -i
 
 **The Threat:** Unused PII increases breach impact and retention obligations with no product value.
 **Evidence:** **Fail** when an inactive field holds a sensitive identifier or free-text PII with no read path, retention rule, or deletion path. A field used only for display or support counts as used. N/A without personal data.
+
+---
+
+## 27. Agent, MCP, and Tool Privileges
+
+**OWASP:** A01, plus LLM06 Excessive Agency (OWASP LLM Top 10). Map to **Agents, MCP servers, skills, and tools** — finding id `agent-overprivileged`. Distinct from §18: that section asks whether repo automation was reviewed; this one asks what a correctly installed tool can do when its input is hostile.
+
+```bash
+# Tool definitions and MCP configuration
+rg --hidden -n "mcpServers|mcp_servers|allowedTools|permissions" --glob '*.{json,toml,yml,yaml}' --glob '!**/node_modules/**'
+rg -n "tool\(|tools\s*[:=]|registerTool|@tool|function_declarations|input_schema" --glob '*.{ts,tsx,js,py}'
+# Broad capability behind a tool
+rg -n "exec\(|spawn\(|subprocess|shell=True|\.raw\(|executeRaw|service_role|sb_secret_" --glob '*.{ts,js,py}'
+```
+
+**The Threat:** An injected instruction inherits every permission of the tool the model can call.
+**Evidence:** List each tool with its credential, verbs, reachable hosts and paths, and approval step. Compare that with the task. **Fail** when a tool has write, shell, arbitrary SQL, or internal-network access its task does not need, or uses an admin credential in place of the caller's identity. A broad tool in a disposable sandbox with no secrets is not Fail. N/A without agents or tools.
+
+---
+
+## 28. Cryptography: Inventory, Agility, and Harvest-Now
+
+**OWASP:** A02 Cryptographic Failures. Map to `weak-crypto`, `crypto-agility-missing`, and `harvest-now-exposure`.
+
+```bash
+# Inventory: algorithms, modes, randomness, verification
+rg -n -i "md5|sha-?1\b|\bdes\b|3des|rc4|\becb\b|createCipher|Cipher\.new|AES|RSA|ECDSA|ECDH|ed25519|x25519|ml-?kem|ml-?dsa" --glob '*.{ts,js,py,go,rs,java,rb}'
+rg -n "Math\.random|random\.(random|randint|choice)|rejectUnauthorized:\s*false|verify\s*=\s*False|InsecureSkipVerify" --glob '*.{ts,js,py,go}'
+# Agility: is there a version or key id next to the ciphertext?
+rg -n -i "key_?id|\bkid\b|key_?version|alg(orithm)?\s*[:=]" --glob '*.{ts,js,py,go,sql}'
+# TLS configuration owned by the repo
+rg -n "ssl_ecdh_curve|ssl_conf_command|CurvePreferences|ecdhCurve|Groups" --glob '*.{conf,go,js,ts,yml,yaml,tf}'
+# Negotiated group on a host you are allowed to test (client needs OpenSSL 3.5+)
+openssl s_client -connect HOST:443 -groups X25519MLKEM768 </dev/null 2>&1 | rg -i "negotiated|group|alert"
+```
+
+**Inventory.** Record path, algorithm, purpose, and data lifetime. The inventory is evidence for the three rows, not a mark by itself. Read the purpose before marking: MD5 as an ETag is fine; MD5 as a signature is not.
+
+**Agility.** Follow one stored ciphertext from write to read and ask what happens the day after the key changes. **Pass** needs an exercised rotation: old data still reads and new data uses the new key.
+
+**Harvest-now.** An attacker can record traffic or steal ciphertext today and decrypt it when quantum computers can break RSA and elliptic curves. Key exchange and key wrapping carry this risk. Order of proof: data lifetime, then where TLS terminates (often a CDN or platform, not the app), then the negotiated group, then how backup and envelope keys are wrapped. A library version alone is not proof: OpenSSL 3.5+ offers X25519MLKEM768 by default, but local configuration, a proxy, or the peer can still select a classical group.
+
+**Do not Fail for:**
+- AES-256 or ChaCha20-Poly1305; symmetric ciphers are not the quantum exposure.
+- An RSA or ECDSA public web certificate. A signature cannot be harvested and forged retroactively in a finished session, and an owner cannot replace a public certificate with ML-DSA unless public CAs and browsers support it. Check current support before advising. Firmware, code, or document signatures that must stay trustworthy for many years are a reason to record a migration plan under agility.
+- Refresh tokens, session tokens, or other values that expire long before the threat.
+
+Sources: [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), [OpenSSL 3.5.0 release notes](https://github.com/openssl/openssl/releases/tag/openssl-3.5.0), [Cloudflare post-quantum documentation](https://developers.cloudflare.com/ssl/post-quantum-cryptography/).

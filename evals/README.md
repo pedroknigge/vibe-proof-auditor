@@ -1,6 +1,6 @@
 # Evals
 
-Thirteen planted fixtures plus expected-finding manifests. The fixtures plant concrete failure paths (secrets, weak auth, demo-only tests, recovery traps, and neighbors). The agent still classifies evidence. Compare a report with a manifest after an agent audit to measure detection; CI alone checks fixture behavior and manifest structure, not agent recall.
+Sixteen planted fixtures plus expected-finding manifests. The fixtures plant concrete failure paths (secrets, weak auth, demo-only tests, recovery traps, and neighbors). The agent still classifies evidence. Compare a report with a manifest after an agent audit to measure detection; CI alone checks fixture behavior and manifest structure, not agent recall.
 
 ## Fixtures
 
@@ -19,6 +19,9 @@ Thirteen planted fixtures plus expected-finding manifests. The fixtures plant co
 | `fixtures/rollback-trap` | `saas-single-user` | Migration renames a column; code-only rollback redeploys an old reader that crashes on the new schema |
 | `fixtures/low-signal-tests` | `library` | Passing checkout test derives its expected value from the same helper and misses the shipping charge |
 | `fixtures/auth-lifecycle` | `saas-single-user` | SHA-256 password hash, reusable reset token stored raw, anonymous admin export, no unique email, unused phone field |
+| `fixtures/baas-partial-rls` | `saas-multi-tenant` | RLS on one table but not on `direct_messages`; public bucket for ID documents; the publishable key in the client is not a Fail |
+| `fixtures/agent-overreach` | `agent-harness` | Read-only summarizer with shell and admin SQL tools, ticket text in the system prompt, unbounded agent loop |
+| `fixtures/long-lived-crypto` | `library` | 25-year records with a non-cryptographic data key, no key id, and RSA key wrapping; MD5 as a cache key is not a Fail |
 
 `expected/forgeboard.json` is the golden for `references/example-report.md` (CI).
 

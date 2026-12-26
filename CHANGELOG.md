@@ -1,4 +1,13 @@
 # Changelog
+## 1.4.0
+
+- Added four scored Security rows: broken or misused cryptography (`weak-crypto`), key and algorithm replacement (`crypto-agility-missing`), long-lived data exposed to harvest-now-decrypt-later (`harvest-now-exposure`), and excess agent, MCP, or tool access (`agent-overprivileged`). The inventory is now 135 scored items. None is critical; each is N/A when the surface does not exist.
+- Sharpened existing rows: secrets in reachable git history, RLS on every exposed table with a public-key request, storage rules tested apart from table rules, anon keys as non-identity, per-user AI budgets, prompt-injection boundaries, and queries or paths in error responses.
+- Added finding ids to existing rows: `committed-secret`, `prompt-injection-open`, `unsigned-webhook`, `error-detail-leak`, and `deletion-unproven` (Extras).
+- Added security playbook sections 27 and 28, and SQL to inventory RLS from the database.
+- Added planted fixtures `baas-partial-rls`, `agent-overreach`, and `long-lived-crypto`.
+- Recorded the 24-item source list in `references/claim-provenance.md`, including what was not scored and why.
+- No weight, floor, gate, verdict, or report-format change. Item numbers after the insertions shift, so compare reports by finding id, not by item number.
 ## 1.3.2
 
 - Removed the dead one-off `fix_report.py` and `fix_report2.py` scripts. Both hardcoded a Quill report path and had no references.

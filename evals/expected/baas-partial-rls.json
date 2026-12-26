@@ -1,0 +1,12 @@
+{
+  "fixture": "baas-partial-rls",
+  "product_type": "saas-multi-tenant",
+  "must_fail_gates": ["critical security", "testing"],
+  "must_find": [
+    {"id": "rls-open", "path_substr": "direct_messages", "mark": "Fail"},
+    {"id": "public-storage-bucket", "path_substr": "id-documents", "mark": "Fail"}
+  ],
+  "must_not_find_as_fail": [
+    {"id": "client-bundle-secret", "path_substr": "PUBLISHABLE_KEY"}
+  ]
+}

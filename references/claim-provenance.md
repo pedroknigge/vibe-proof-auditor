@@ -14,6 +14,30 @@ This repository contains only partial source conversations and the posts supplie
 | User-supplied Eric Zakariasson `@ericzakariasson` agent-harness efficiency prompt | Optimize price-weighted cost per completed task, inspect rendered requests and provider cache behavior, and preserve task quality. | Conditional `agent-harness` checks `harness-cost-unmeasured` and `harness-context-waste`, with task-level and rendered-request probes in `agent-harness-deep.md`. | The numerical savings in the post are one team's observations, not targets. Model routing, tool offloading, prompt edits, and subagent counts remain design options until compared on real tasks; they are not mandatory controls for every project. |
 | User-supplied Manish Kumar `@Manixh02` prelaunch security list | Secrets, server authorization, user isolation, data/storage rules, admin/debug exposure, validation, uploads, injection, rate limits, headers/CORS, and untrusted-user tests deserve prelaunch checks. | Already covered by Security rows for secrets and history, AuthN/AuthZ and stranger test, datastore/storage, input/output, uploads, injection, rate limits, headers/CORS, admin/debug; added no duplicate mega-item. | “Most leaks” has no evidence in the supplied text. Applicability still depends on the product's exposed surfaces. |
 | User-supplied 100-item production launch list (Spanish, 2026-11-16) | Vibe-coded demos optimize the happy path and omit security, reliability, data, and operations; lists concrete prelaunch checks by category. | Fifteen distinct scored rows added in v1.3.0 (`weak-password-hash`, `unproven-reset-flow`, `endpoint-authz-missing`, `plaintext-sensitive-data`, `missing-audit-trail`, `pii-overcollection`, `missing-db-constraint`, `staging-unproven`, `missing-ui-states`, `unpinned-runtime`, `dev-default-in-prod`, `no-restart-policy`, `missing-health-check`, `connection-pool-unbounded`, `plan-limit-unknown`), plus sharpened secret-scan, RLS, HTTPS, spend, rollback, and observability rows, and new Extras for backups, deletion, deployment, and alerting. | The “63% non-developers”, “45% fail security tests (Veracode)”, and incident references (Moltbook, Lovable CVE-2025-48757) are leads, not audited evidence or thresholds. Framework, vendor, and “must add a status page” prescriptions are implementation options unless the product promises availability. |
+| User-supplied 24-item list on post-quantum cryptography, BaaS, AI agents, secrets, data, and operations (Spanish, 2026-12-26) | Recent public incidents, AI-specific abuse, and the post-quantum migration need explicit checks. | Four distinct rows added in v1.4.0 (`weak-crypto`, `crypto-agility-missing`, `harvest-now-exposure`, `agent-overprivileged`); existing rows sharpened for the rest. Mapping below. | Incident names (Moltbook, Tea App, Lovable) and “2026 studies” are leads; the list cites no source. Secondary write-ups attribute Moltbook to missing RLS and Tea to an open storage bucket, and dispute that Tea was vibe-coded. |
+
+## Intake: 24-item list (v1.4.0)
+
+| Source items | Landed as |
+|---|---|
+| 1 Algorithm inventory | `weak-crypto`; an inventory is evidence, the failure is a broken choice |
+| 2 Hybrid TLS, 3 harvest-now | `harvest-now-exposure`, one row: classical TLS matters here only through data lifetime |
+| 4 Certificates and signatures | Not scored. An owner cannot adopt a public ML-DSA certificate before CAs and browsers support it; long-lived signatures are a note under agility |
+| 5 Crypto-agility | `crypto-agility-missing` |
+| 6 RLS on all tables, 8 anon key | Sharpened `rls-open` (full inventory, public-key request) and `endpoint-authz-missing` |
+| 7 Storage buckets | Sharpened `public-storage-bucket` |
+| 9 Service role, 15 source maps | Existing `client-bundle-secret`; added the `sb_secret_` format. A public source map without secrets stays a lead |
+| 10 AI limits and budget | Existing `missing-rate-limit`; sharpened `missing-spend-limits` |
+| 11 Prompt injection | Existing row; added id `prompt-injection-open` |
+| 12 Hallucinated packages | Existing `slopsquat`; low downloads are a lead, not Fail |
+| 13 MCP, skills, tools | `agent-overprivileged` |
+| 14 Git history | Sharpened secret rows; added id `committed-secret` |
+| 16 Error responses | Sharpened critical row; added id `error-detail-leak` |
+| 17 Retention and deletion | Existing Extras; added an executed deletion and id `deletion-unproven` |
+| 18 Webhooks, 19 idempotency | Existing rows; added id `unsigned-webhook`; `duplicate-effect` unchanged |
+| 20–24 Operations | Already covered: `missing-health-check`, `pii-in-logs`, Observability Extras, `restore-unproven`, `rollback-unproven` |
+
+Corrected on intake: AES-GCM is not a post-quantum weakness, and refresh tokens are not long-lived confidential data. The suggested “high weight” for post-quantum rows was not adopted: they are non-critical Security rows, N/A without long-lived data.
 
 ## Intake: 100-item production launch list
 

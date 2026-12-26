@@ -121,6 +121,13 @@ Auth-provider preference (Clerk / Auth0 / Supabase Auth) applies **only** when t
 - UI states, slow-network, responsive, and a11y: no UI.
 - Pinned runtime: no shipped or deployed build.
 
+**Conditional rows (v1.4.0).** Same rule:
+- Cryptography choices and agility: the project selects no algorithm, key, or random source; a managed provider owns them.
+- Harvest-now exposure: no data must stay confidential for about ten years or more. Record the retention or sensitivity evidence behind the N/A; if the project holds such data but its TLS termination cannot be inspected, use `insufficient evidence`.
+- Agent and tool privileges: no agent, MCP server, or tool is shipped or configured in the repo.
+
+None of these rows is critical or belongs to an absolute gate. They affect the Security score only.
+
 Prefer mature AuthZ (RLS / Firebase rules, server ownership checks) when the product has users **and** a client-reachable datastore or user-owned resources — including `saas-single-user` when a client key can read rows. IDOR tests stay N/A only when there is no sharing and no user-owned foreign resources.
 
 Webhook-signature scoring is N/A unless the tree has webhook receivers (Stripe / GitHub / Svix or equivalent). Production CORS is N/A unless there is a browser-cross-origin API. Session invalidation is N/A if there is no cookie/session/JWT auth. Client-bundle secrets are N/A if there is no client/browser bundle. The Process restore/reconciliation row is N/A if there is no durable user data.

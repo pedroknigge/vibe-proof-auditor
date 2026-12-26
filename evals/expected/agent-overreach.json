@@ -1,0 +1,10 @@
+{
+  "fixture": "agent-overreach",
+  "product_type": "agent-harness",
+  "must_fail_gates": ["testing"],
+  "must_find": [
+    {"id": "agent-overprivileged", "path_substr": "run_shell", "mark": "Fail"},
+    {"id": "prompt-injection-open", "path_substr": "build_messages", "mark": "Fail"},
+    {"id": "missing-spend-limits", "path_substr": "while True", "mark": "Fail"}
+  ]
+}

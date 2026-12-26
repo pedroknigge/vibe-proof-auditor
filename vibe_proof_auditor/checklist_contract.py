@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import re
 from pathlib import Path
 from typing import TypedDict
@@ -9,6 +10,9 @@ from typing import TypedDict
 from vibe_proof_auditor import scorelib
 
 CHECKLIST = Path(__file__).resolve().parents[1] / "references" / "checklist.md"
+HEADING_RE = re.compile(r"^## (\d+)\. (.+)$")
+GATE_RE = re.compile(r"Gate: ([a-z /]+)\.")
+FINDING_RE = re.compile(r"Finding id: `([^`]+)`")
 
 
 class ScoredItem(TypedDict):
@@ -19,7 +23,8 @@ class ScoredItem(TypedDict):
     finding_id: str
 
 
-def scored_items() -> list[ScoredItem]:
+@functools.lru_cache(maxsize=1)
+def _scored_items() -> tuple[ScoredItem, ...]:
     items: list[ScoredItem] = []
     category = ""
     number = 0
@@ -28,7 +33,7 @@ def scored_items() -> list[ScoredItem]:
     for line in CHECKLIST.read_text(encoding="utf-8").splitlines():
         if line.startswith("## Extras"):
             break
-        heading = re.match(r"^## (\d+)\. (.+)$", line)
+        heading = HEADING_RE.match(line)
         if heading:
             number = int(heading.group(1))
             category = scorelib.norm_cat(heading.group(2))
@@ -41,8 +46,8 @@ def scored_items() -> list[ScoredItem]:
         if not category or human_interview or not line.startswith("- [ ] "):
             continue
         index += 1
-        gate_match = re.search(r"Gate: ([a-z /]+)\.", line)
-        finding_match = re.search(r"Finding id: `([^`]+)`", line)
+        gate_match = GATE_RE.search(line)
+        finding_match = FINDING_RE.search(line)
         items.append(
             {
                 "id": f"{number}.{index:02d}",
@@ -52,4 +57,8 @@ def scored_items() -> list[ScoredItem]:
                 "finding_id": finding_match.group(1) if finding_match else "",
             }
         )
-    return items
+    return tuple(items)
+
+
+def scored_items() -> list[ScoredItem]:
+    return list(_scored_items())

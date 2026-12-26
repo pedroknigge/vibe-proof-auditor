@@ -22,7 +22,7 @@ We use standard Python tools for development.
 
 3. **Install development dependencies:**
    ```bash
-   pip install pytest pytest-cov ruff mypy
+   pip install ruff==0.17.8 mypy==2.5.0 pytest==9.2.0 pytest-cov==7.1.0
    ```
 
 ## Running Tests Locally

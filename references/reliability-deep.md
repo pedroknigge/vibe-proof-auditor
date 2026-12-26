@@ -1,6 +1,6 @@
 # Reliability and recovery probes
 
-Use with the applicable Testing, Architecture, Error handling, Performance, and Process rows in `checklist.md`. Each probe describes an observable failure. Read the implementation and run only against fixtures, a local server, or disposable data. Do not invoke a production endpoint or restore production data to discover whether a control works. A search hit locates a candidate; a missing hit is not proof.
+Use with the applicable Testing, Architecture, Error handling, Performance, and Process rows in `checklist.md`. Load this file by `##` section. Each probe describes an observable failure. Read the implementation and run only against fixtures, a local server, or disposable data. Do not invoke a production endpoint or restore production data to discover whether a control works. A search hit locates a candidate; a missing hit is not proof.
 
 ## Concurrent invariant break — `concurrent-invariant-break`
 

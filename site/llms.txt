@@ -2,7 +2,7 @@
 
 > Vibe-Proof Auditor is an Agent Skill that audits vibe-coded projects for production readiness. It turns the public critiques of vibe-coded apps into 135 scored checks across ten categories, makes the coding agent mark every row with a path and proof, and validates the report arithmetic before anyone trusts the verdict.
 
-Version: 1.4.0. License: MIT. Runtime: Python 3.9+ (renderer stdlib only). Requires a filesystem, shell and git; `rg` is recommended for Deep security searches.
+Version: 1.5.0. License: MIT. Runtime: Python 3.9+ (renderer stdlib only). Requires a filesystem, shell and git; `rg` is recommended for Deep security fallback searches.
 
 ## When to use it
 
@@ -54,11 +54,11 @@ If the host can spawn parallel agents, Deep fans out independent categories and 
 - `vibe-proof-audit-report.html` — styled twin of the markdown; opens only on an interactive TTY; does not score on its own.
 - Optional SARIF with `--sarif`.
 
-## New in 1.4.0
+## New in 1.5.0
 
-- Four conditional Security rows, none critical: `weak-crypto`, `crypto-agility-missing`, `harvest-now-exposure`, `agent-overprivileged`.
-- `harvest-now-exposure` applies only to data that must stay confidential for about ten years or more. AES-256 and classical public web certificates are not a Fail.
-- Sharper proof for RLS on every exposed table, storage rules, secrets in git history, AI budgets per user, prompt injection and error responses.
+- Deep snapshot and security candidate search run as one stdlib process each. Hits stay leads.
+- Fan-out children load one checklist category and the matching playbook section.
+- Validator parse path is cached and no longer imports the HTML renderer. Rubric numbers are unchanged.
 
 ## Verdict words
 
@@ -93,6 +93,18 @@ Extras are reported but excluded from the overall: handoff readiness, data model
 Marks: Pass = 1, Partial = 0.5, Fail = 0. N/A is excluded. `insufficient evidence` is excluded from the category ratio but counted in Evidence coverage. Critical applicable Fail floors cap Security at 4 and Testing or Error handling at 6.
 
 ## Commands
+
+Snapshot a project:
+
+```
+python3 -m vibe_proof_auditor.snapshot ./ --json
+```
+
+Search security candidates:
+
+```
+python3 -m vibe_proof_auditor.security_scan ./ --json
+```
 
 Validate the report math and coverage:
 

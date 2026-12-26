@@ -1,13 +1,13 @@
 ---
 name: vibe-proof-auditor
-description: "v1.4.0. Audit a project for production readiness with evidence-backed security, auth lifecycle, behavior, recovery, operations, testing, and maintenance checks. Use for vibe-proof, anti-slop, listo para prod, production checklist, or an explicit hardening request."
+description: "v1.5.0. Audit a project for production readiness with evidence-backed security, auth lifecycle, behavior, recovery, operations, testing, and maintenance checks. Use for vibe-proof, anti-slop, listo para prod, production checklist, or an explicit hardening request."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: pedroknigge
 ---
 
-# Vibe-Proof Auditor (v1.4.0)
+# Vibe-Proof Auditor (v1.5.0)
 
 Requires a filesystem, shell, git, and Python 3.9+. `rg` is recommended for Deep security searches.
 
@@ -29,9 +29,9 @@ A production-readiness or anti-vibe audit of a project path. Catch the public du
 
 1. **Path.** Missing project root → ask once. Else infer stack, stage (Prototype / MVP / Production), and product type. Do not block on questions.
 
-2. **Snapshot (real only).** Tree, stack, tests, secrets, deps, CI, env example, docs. Never simulate. If present, **run** and capture exit codes (do not invent output): the test command from CI or package scripts; `npm`/`pnpm`/`pip`/`cargo audit` when a lockfile exists; `gitleaks detect` when the binary exists. Tool missing or non-zero → `insufficient evidence` on affected items. Unasked interview → `not assessed`.
+2. **Snapshot (real only).** From the skill directory, or with `PYTHONPATH` set to it, run `python3 -m vibe_proof_auditor.snapshot <project> --json` and keep that JSON. Never simulate. If the command fails, inspect the tree yourself and mark affected items `insufficient evidence`. Then **run** the inferred test command and capture the exit code (do not invent output). Snapshot already records `gitleaks` and lockfile audit exits, or `insufficient evidence` when the tool is missing. Unasked interview → `not assessed`. Deep: also run `python3 -m vibe_proof_auditor.security_scan <project> --json`. Hits are leads, not proof.
 
-3. **Audit.** Deep: load `references/checklist.md` first, `references/scoring.md` before numbers. Mark every scored checkbox with a path and short proof (or a reason for N/A / insufficient evidence); use the item order as its versioned identifier. Trace the input or failure sequence and observable outcome for Fail and Partial. A grep hit or absence alone is not proof. Per category: evidence, score, 1–3 strongest proofs, 1 fix. Derive the census from the item marks. Load `references/security-deep.md` with Security, `references/testing-deep.md` with Testing, `references/reliability-deep.md` for applicable concurrency, retry, cache, migration, and recovery paths, and `references/agent-harness-deep.md` only for agent harnesses. Fan-out if the host can spawn agents. Never probe production or run restore/rollback against live data. Operational rows (restart, health, plan limits) require platform config or a disposable deployment; a claim in a README is not proof.
+3. **Audit.** Deep: load `references/checklist.md` first, `references/scoring.md` before numbers. Mark every scored checkbox with a path and short proof (or a reason for N/A / insufficient evidence); use the item order as its versioned identifier. Trace the input or failure sequence and observable outcome for Fail and Partial. A grep hit or absence alone is not proof. Per category: evidence, score, 1–3 strongest proofs, 1 fix. Derive the census from the item marks. Load playbooks by `##` section, not as whole files, unless the host cannot partial-read: `references/security-deep.md` with Security, `references/testing-deep.md` with Testing, `references/reliability-deep.md` for applicable concurrency, retry, cache, migration, and recovery paths, and `references/agent-harness-deep.md` only for agent harnesses. Do not preload `claim-provenance.md`, `example-report.md`, or `prompt-maestro.md`. Fan-out if the host can spawn agents. Never probe production or run restore/rollback against live data. Operational rows (restart, health, plan limits) require platform config or a disposable deployment; a claim in a README is not proof.
 
 4. **Deep gates.** `references/gates.md` only. Verdict first, then the matching stage note. Mode does not change gates.
 
@@ -49,7 +49,7 @@ A production-readiness or anti-vibe audit of a project path. Catch the public du
 
 ## Parallelism
 
-Deep **and** host can spawn agents → fan-out. Coordinator: 1–2, N/A, merge, 4–6. Children: independent categories; `checklist.md` + `scoring.md`; marks, evidence, one fix; no verdicts. Security child loads `security-deep.md`. Apply `gates.md` once. Else serial. Never fan-out the verdict.
+Deep **and** host can spawn agents → fan-out. Coordinator: 1–2, N/A, merge, 4–6. Children: independent categories; only that category’s `checklist.md` section + `scoring.md` + the matching playbook section; marks, evidence, one fix; no verdicts. Security child reads `security-deep.md` by section and the `security_scan` JSON. Apply `gates.md` once. Else serial. Never fan-out the verdict.
 
 ## Principles
 
@@ -160,6 +160,8 @@ When the audit detects severe vulnerabilities, include the relevant prompts belo
 - `vibe_proof_auditor.compare_eval` — fixture expected.json vs report JSON; `--baseline`
 - `vibe_proof_auditor.render_report` — markdown → HTML (does not score)
 - `vibe_proof_auditor.harden --adapter <agy|grok|claude|cursor>` — Remediation Prompt → `agy -p` (Antigravity harden)
+- `vibe_proof_auditor.snapshot` — compact tree / lockfile / tool JSON
+- `vibe_proof_auditor.security_scan` — one-process candidate search; hits are leads
 - `install.sh` — native Antigravity / `agy` dirs, including the direct `demo-skill` fixture
 - `evals/` — planted fixtures + expected manifests
 - `assets/checklist-template.md` — cover

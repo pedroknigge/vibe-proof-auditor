@@ -1,4 +1,11 @@
 # Changelog
+## 1.5.0
+
+- Deep audits run `python3 -m vibe_proof_auditor.snapshot` and `python3 -m vibe_proof_auditor.security_scan` once. Snapshot JSON records tree facts, lockfiles, CI, inferred tests, git state, and gitleaks/audit exit codes. Security hits are leads, not marks.
+- Fan-out children load one checklist category, `scoring.md`, and the matching playbook section. Playbooks are read by `##` heading unless the host cannot partial-read.
+- The validator no longer imports the HTML renderer. Checklist inventory is cached, report parse helpers live in `parser.py`, and hot regexes are compiled. Scoring, gates, and the report format are unchanged.
+- CI pins ruff 0.17.8, mypy 2.5.0, pytest 9.2.0, and pytest-cov 7.1.0; checkout and setup-python move to v7 with pip cache.
+
 ## 1.4.0
 
 - Added four scored Security rows: broken or misused cryptography (`weak-crypto`), key and algorithm replacement (`crypto-agility-missing`), long-lived data exposed to harvest-now-decrypt-later (`harvest-now-exposure`), and excess agent, MCP, or tool access (`agent-overprivileged`). The inventory is now 135 scored items. None is critical; each is N/A when the surface does not exist.

@@ -34,7 +34,7 @@
   "name": "Vibe-Proof Auditor",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cross-platform",
-  "softwareVersion": "1.4.0",
+  "softwareVersion": "1.5.0",
   "description": "An Agent Skill that audits vibe-coded projects for production readiness with 135 scored checks across ten categories, a path and proof for every row, and a validator that recomputes scores and the verdict.",
   "downloadUrl": "https://github.com/pedroknigge/vibe-proof-auditor",
   "license": "https://opensource.org/license/mit",
@@ -97,7 +97,7 @@
     <section class="hero" id="top">
       <div class="hero__bg" aria-hidden="true"><div class="hero__grid"></div><div class="hero__glow"></div></div>
       <div class="wrap hero__inner">
-        <a class="pill" href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/CHANGELOG.md"><span class="dot dot--blue"></span>Vibe-Proof Auditor 1.4.0 is out <span class="pill__arrow" aria-hidden="true">→</span></a>
+        <a class="pill" href="https://github.com/pedroknigge/vibe-proof-auditor/blob/main/CHANGELOG.md"><span class="dot dot--blue"></span>Vibe-Proof Auditor 1.5.0 is out <span class="pill__arrow" aria-hidden="true">→</span></a>
         <h1 class="hero__title"><span>Catch the dunks yourself.</span> <span class="dim">With receipts.</span></h1>
         <p class="hero__lead">People roast vibe-coded apps in public — weak auth, secrets in git, open tables, agents with too much access, tests that only cover the demo. Vibe-Proof Auditor turns those critiques into 135 scored checks and has your coding agent walk the tree, row by row, path by path.</p>
         <div class="hero__actions">
@@ -367,7 +367,7 @@ Status: BLOCKED FOR PRODUCTION
           <div class="card flow-card">
             <span class="eyebrow">01 · Snapshot</span>
             <h3>Read the real tree.</h3>
-            <p>Stack, tests, secrets, dependencies, CI, env example, docs. Run the test command and capture exit codes. A missing tool becomes <code>insufficient evidence</code>.</p>
+            <p>Run <code>python3 -m vibe_proof_auditor.snapshot</code> for the real tree, then the inferred test command. Deep also runs <code>python3 -m vibe_proof_auditor.security_scan</code>. Hits are leads. A missing tool becomes <code>insufficient evidence</code>.</p>
             <span class="badge badge--blue">filesystem + git</span>
           </div>
           <span class="flow-arrow" aria-hidden="true"></span>
@@ -431,12 +431,12 @@ Status: BLOCKED FOR PRODUCTION
         <div class="start-grid">
           <ol class="steps">
             <li><span class="step__num">01</span><div><h3>Install.</h3><p>One command for all projects. Antigravity often needs the two extra agent flags below, or <code>./install.sh</code>.</p><div class="step-command">npx skills add pedroknigge/vibe-proof-auditor -g -y</div></div></li>
-            <li><span class="step__num">02</span><div><h3>Run the audit.</h3><p>In your agent, inside the project. Deep is the default. Say “quick” for triage only.</p><div class="step-command">/vibe-proof-auditor</div></div></li>
+            <li><span class="step__num">02</span><div><h3>Run the audit.</h3><p>In your agent, inside the project. Deep is the default. Say “quick” for triage only. Deep snapshot and security search run as one process each.</p><div class="step-command">/vibe-proof-auditor</div></div></li>
             <li><span class="step__num">03</span><div><h3>Validate the report.</h3><p>The validator recomputes the math, coverage and verdict from the ledger.</p><div class="step-command">python3 -m vibe_proof_auditor.validate_report ./vibe-proof-audit-report.md --json ./vibe-proof-audit-report.json</div></div></li>
             <li><span class="step__num">04</span><div><h3>Harden, if asked.</h3><p>Preview the extracted Remediation Prompt, or run it through a supported harness.</p><div class="step-command">python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md --dry-run</div></div></li>
           </ol>
           <div class="card code-card">
-            <div class="card-bar"><span class="card-bar__dot"></span><span class="card-bar__title">Install · AGY · validate</span><span class="tag">v1.4.0</span></div>
+            <div class="card-bar"><span class="card-bar__dot"></span><span class="card-bar__title">Install · AGY · validate</span><span class="tag">v1.5.0</span></div>
             <pre tabindex="0" aria-label="Install and validate commands"><code># all agents the Skills CLI finds
 npx skills add pedroknigge/vibe-proof-auditor -g -y
 
@@ -447,6 +447,9 @@ npx skills add pedroknigge/vibe-proof-auditor -g -y \
 ./install.sh
 
 # in your agent: /vibe-proof-auditor
+# Deep snapshot + candidate search:
+python3 -m vibe_proof_auditor.snapshot ./ --json
+python3 -m vibe_proof_auditor.security_scan ./ --json
 # then validate the math:
 python3 -m vibe_proof_auditor.validate_report \
   ./vibe-proof-audit-report.md \
@@ -491,7 +494,7 @@ python3 -m vibe_proof_auditor.validate_report \
             <details class="faq__item" name="faq"><summary><span>Deep vs. Quick — what is the difference?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Deep is the default: full checklist, path and proof for every scored row, scores, gates and verdict. It can fan out across categories when the host can spawn parallel agents. Quick only runs when you say “quick” or “rápido”: snapshot plus the top five evidence-backed gaps, at most 15 reads, and no scores, gates or READY. File count does not switch modes.</p></details>
             <details class="faq__item" name="faq"><summary><span>Does the validator prove my code is safe?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>No. It recomputes scores and checks that the item ledger, mark census, critical floors, coverage and verdict agree. It does not independently verify the audited code. A weak proof gives weak evidence; keep your tests and review.</p></details>
             <details class="faq__item" name="faq"><summary><span>How are scores and verdicts calculated?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Pass = 1, Partial = 0.5, Fail = 0. N/A is excluded; <code>insufficient evidence</code> is excluded from the category ratio but counted in Evidence coverage. A critical applicable Fail caps Security at 4 and Testing or Error handling at 6. Any failed applicable absolute gate means <code>BLOCKED FOR PRODUCTION</code>; otherwise the overall, coverage and category floors pick <code>NEEDS HARDENING</code> or <code>READY</code>.</p></details>
-            <details class="faq__item" name="faq"><summary><span>What is new in 1.4.0?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Four Security rows: broken or misused cryptography, keys and algorithms that cannot be replaced, long-lived data exposed to harvest-now-decrypt-later, and agents, MCP servers or tools with more access than their task needs. Existing rows now ask for proof on every exposed table, storage rules tested on their own, secrets in git history, and per-user AI budgets.</p></details>
+            <details class="faq__item" name="faq"><summary><span>What is new in 1.5.0?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Deep audits run a compact snapshot and a one-process security candidate search. Fan-out children load one checklist category and the matching playbook section. The validator parse path is faster. Scoring, gates, and the 135-row ledger are unchanged.</p></details>
             <details class="faq__item" name="faq"><summary><span>Will it fail my app for not being post-quantum?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Only when the project holds data that must stay confidential for about ten years or more and has neither a hybrid key exchange nor a migration plan. Otherwise the row is N/A. AES-256 and a normal public web certificate are not a Fail, and the row is never an absolute gate.</p></details>
             <details class="faq__item" name="faq"><summary><span>Which product types does it know?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>Nine product-type profiles drive the N/A matrix: <code>saas-multi-tenant</code>, <code>saas-single-user</code>, <code>cli</code>, <code>library</code>, <code>static-site</code>, <code>skill/docs</code>, <code>mobile</code>, <code>infra</code> and <code>agent-harness</code>. A docs-only skill with no runtime is still audited as <code>skill/docs</code>; a skill that ships scripts and tests is audited and its runtime contract is scored.</p></details>
             <details class="faq__item" name="faq"><summary><span>How do I fix the findings?</span><span class="faq__sign" aria-hidden="true"></span></summary><p>The report ends with prioritized remediation and a copy-paste Remediation Prompt. Run <code>python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md</code> to execute it through Antigravity (<code>agy</code>), or pass <code>--adapter grok|claude|cursor</code>. Add <code>--dry-run</code> to print it without running anything.</p></details>
@@ -515,7 +518,7 @@ python3 -m vibe_proof_auditor.validate_report \
             </button>
             <a class="btn btn--outline btn--lg" href="https://github.com/pedroknigge/vibe-proof-auditor#readme">Read the docs <span aria-hidden="true">→</span></a>
           </div>
-          <p class="cta-card__meta">1.4.0 <span>·</span> MIT licensed <span>·</span> Python 3.9+ standard library</p>
+          <p class="cta-card__meta">1.5.0 <span>·</span> MIT licensed <span>·</span> Python 3.9+ standard library</p>
         </div>
       </div>
     </section>
@@ -533,7 +536,7 @@ python3 -m vibe_proof_auditor.validate_report \
             <span class="brand__name">Vibe-Proof Auditor</span>
           </a>
           <p>The roast list, pointed at your tree.</p>
-          <span class="status"><span class="dot dot--blue"></span>1.4.0</span>
+          <span class="status"><span class="dot dot--blue"></span>1.5.0</span>
         </div>
         <div class="footer__cols">
           <div><p class="footer__title">Product</p><a href="#why">Why</a><a href="#proof">Proof</a><a href="#checklist">Checklist</a><a href="#compare">Compare</a></div>

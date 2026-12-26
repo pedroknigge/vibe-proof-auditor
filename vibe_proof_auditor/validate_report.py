@@ -15,12 +15,13 @@ import re
 import sys
 from pathlib import Path
 
-from vibe_proof_auditor import checklist_contract, parser, render_report, scorelib
+from vibe_proof_auditor import checklist_contract, parser, scorelib
 
 USAGE = (
     "usage: validate-report.py INPUT.md [--json OUT.json] "
     "[--sarif OUT.sarif] [--legacy]"
 )
+VOICE_RE = re.compile(r"^##\s+Why this matters\b", re.MULTILINE | re.IGNORECASE)
 
 
 def validate_checklist_evidence(
@@ -107,8 +108,8 @@ def validate_checklist_evidence(
 
 
 def validate(md: str, *, legacy: bool = False) -> tuple[list[str], dict]:
-    meta = render_report.parse_meta(md)
-    tables = render_report.parse_tables(md)
+    meta = parser.parse_meta(md)
+    tables = parser.parse_tables(md)
     errors: list[str] = []
 
     census = parser.census_rows(tables.get("mark census"))
@@ -176,6 +177,7 @@ def validate(md: str, *, legacy: bool = False) -> tuple[list[str], dict]:
             errors.append(f"{key}: missing from Mark census")
 
     scores_table = parser.category_score_map(tables.get("category scores"))
+    census_by_cat = {row["category"]: row for row in census}
     for key, score in computed.items():
         if key not in scores_table:
             errors.append(f"{key}: missing from Category Scores table")
@@ -197,7 +199,7 @@ def validate(md: str, *, legacy: bool = False) -> tuple[list[str], dict]:
             continue
         if reported != score:
             errors.append(f"{key}: table score {reported} != computed {score}")
-        row_match = next((r for r in census if r["category"] == key), None)
+        row_match = census_by_cat.get(key)
         if row_match is None:
             continue
         expect_status = parser.expected_cat_status(score, row_match["critical_fail"])
@@ -295,7 +297,7 @@ def validate(md: str, *, legacy: bool = False) -> tuple[list[str], dict]:
         errors.append(f"Stage note {reported_note!r} != {expect_note!r}")
 
     voice = "roast"
-    if re.search(r"^##\s+Why this matters\b", md, re.MULTILINE | re.IGNORECASE):
+    if VOICE_RE.search(md):
         voice = "professional"
 
     findings = parser.parse_findings(tables.get("findings"))

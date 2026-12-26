@@ -9,7 +9,8 @@ from __future__ import annotations
 import re
 from decimal import ROUND_HALF_UP, Decimal
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
+CAT_PREFIX_RE = re.compile(r"^\d+\.\s*")
 
 # Must match references/scoring.md weight table (sum 12.1).
 WEIGHTS: dict[str, float] = {
@@ -84,7 +85,7 @@ def round_half_up(value: float, ndigits: int = 0) -> float:
 
 def norm_cat(name: str) -> str:
     text = (name or "").strip().lower().split("(")[0].strip()
-    return re.sub(r"^\d+\.\s*", "", text)
+    return CAT_PREFIX_RE.sub("", text)
 
 
 def norm_gate(name: str) -> str:

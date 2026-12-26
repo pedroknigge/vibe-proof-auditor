@@ -2,7 +2,28 @@
 
 from __future__ import annotations
 
+import re
+
 from vibe_proof_auditor import scorelib
+
+META_LABELS = (
+    "Project",
+    "Date",
+    "Skill version",
+    "Mode",
+    "Audit mode",
+    "Product type",
+    "Overall Score",
+    "Evidence coverage",
+    "Status",
+    "Stage note",
+)
+META_LABEL_SET = frozenset(META_LABELS)
+HEADING_RE = re.compile(r"^#{2,6}\s+(.+)$")
+META_LINE_RE = re.compile(r"^\*\*([^:*]+):\*\*\s*(.+?)\s*$")
+SPACE_RE = re.compile(r"\s+")
+HEADING_TAIL_RE = re.compile(r"\s*\(.*\)$")
+BACKTICK_WRAP_RE = re.compile(r"^`+|`+$")
 
 
 def parse_int(raw: str, *, default: int = 0) -> int:
@@ -132,6 +153,72 @@ def expected_cat_status(score: int | None, critical_fail: bool) -> str:
     if score <= 7:
         return "Partial"
     return "Pass"
+
+
+def strip_inline_md(text: str) -> str:
+    text = text.strip()
+    text = BACKTICK_WRAP_RE.sub("", text)
+    text = text.replace("**", "")
+    return text.strip()
+
+
+def norm_heading(text: str) -> str:
+    text = SPACE_RE.sub(" ", text).strip().lower()
+    return HEADING_TAIL_RE.sub("", text)
+
+
+def split_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def is_sep_row(cells: list[str]) -> bool:
+    if not cells:
+        return False
+    for cell in cells:
+        token = cell.replace(" ", "").removeprefix(":").removesuffix(":")
+        if len(token) < 3 or token.strip("-"):
+            return False
+    return True
+
+
+def parse_meta(md: str) -> dict[str, str]:
+    meta: dict[str, str] = {}
+    for line in md.splitlines():
+        match = META_LINE_RE.match(line)
+        if match is None:
+            continue
+        label = match.group(1)
+        if label in META_LABEL_SET and label not in meta:
+            meta[label] = strip_inline_md(match.group(2))
+            if len(meta) == len(META_LABELS):
+                break
+    return meta
+
+
+def parse_tables(md: str) -> dict[str, list[list[str]]]:
+    """Map lowercase heading → table rows (header first)."""
+    tables: dict[str, list[list[str]]] = {}
+    heading = ""
+    lines = md.splitlines()
+    i = 0
+    while i < len(lines):
+        heading_match = HEADING_RE.match(lines[i])
+        if heading_match:
+            heading = norm_heading(heading_match.group(1))
+            i += 1
+            continue
+        if lines[i].lstrip().startswith("|") and heading:
+            rows: list[list[str]] = []
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                cells = split_cells(lines[i])
+                if not is_sep_row(cells):
+                    rows.append(cells)
+                i += 1
+            if rows:
+                tables[heading] = rows
+            continue
+        i += 1
+    return tables
 
 
 def parse_findings(table: list[list[str]] | None) -> list[dict[str, str]]:

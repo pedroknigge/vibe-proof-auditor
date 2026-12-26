@@ -11,7 +11,7 @@ npx skills add pedroknigge/vibe-proof-auditor -g -y
 [![skills.sh](https://skills.sh/b/pedroknigge/vibe-proof-auditor)](https://skills.sh/pedroknigge/vibe-proof-auditor)
 ![vibe-proof BLOCKED](assets/badge-blocked.svg)
 
-v1.4.0. Evidence-backed project audit with 135 scored items across ten categories, including auth lifecycle, secrets, authorization, failure recovery, concurrency, retries, data safety, test signal, deployment operations, cryptography, agent privileges, and agent-harness cost. The validator checks report math and item coverage; it does not independently verify the audited code.
+v1.5.0. Evidence-backed project audit with 135 scored items across ten categories, including auth lifecycle, secrets, authorization, failure recovery, concurrency, retries, data safety, test signal, deployment operations, cryptography, agent privileges, and agent-harness cost. The validator checks report math and item coverage; it does not independently verify the audited code.
 
 ```
  __     _____ ____  _____
@@ -103,7 +103,7 @@ Every Deep audit writes markdown + JSON at the project root (HTML opens only on 
 
 `vibe_proof_auditor/validate_report.py` recomputes the math. `--sarif` is optional. `vibe_proof_auditor/compare_eval.py --baseline` diffs new Fail rows. Say `professional` for a sober **Why this matters** section.
 
-The ForgeBoard worked report and `demo-skill` fixture are historical v1.0.1 examples. They do not demonstrate the v1.4.0 item ledger, rollback gate, auth-lifecycle rows, or operations checks.
+The ForgeBoard worked report and `demo-skill` fixture are historical v1.0.1 examples. They do not demonstrate the v1.5.0 item ledger, rollback gate, auth-lifecycle rows, or operations checks.
 
 Planted fixtures: `evals/`. Worked HTML: `docs/example-report.html`.
 
@@ -132,9 +132,12 @@ vibe-proof-auditor/
 ├── vibe_proof_auditor/
 │   ├── scorelib.py               # Weights, floors, verdict math
 │   ├── checklist_contract.py     # Versioned scored-item inventory
+│   ├── parser.py                 # Report markdown parse helpers
 │   ├── validate_report.py        # Ledger / census / scores / verdict
 │   ├── compare_eval.py           # expected.json vs report JSON; --baseline
 │   ├── render_report.py          # Markdown → HTML (no scores)
+│   ├── snapshot.py               # Compact tree / lockfile / tool JSON
+│   ├── security_scan.py          # One-process candidate search
 │   └── harden.py                 # Remediation Prompt → chosen CLI
 ├── install.sh                    # Agents + Antigravity (agy) skill dirs
 ├── evals/                        # Planted fixtures + expected manifests
@@ -146,7 +149,8 @@ vibe-proof-auditor/
 │   ├── test_export_and_eval.py
 │   ├── test_harden.py
 │   ├── test_packaging.py
-│   └── test_site.py
+│   ├── test_site.py
+│   └── test_snapshot_and_scan.py
 ├── site/                         # GitHub Pages site and llms.txt
 ├── references/
 │   ├── checklist.md              # 135 scored items (only home)
@@ -169,7 +173,7 @@ vibe-proof-auditor/
 Python **3.9+**. The renderer is stdlib only.
 
 ```bash
-python3 -m py_compile vibe_proof_auditor/scorelib.py vibe_proof_auditor/validate_report.py vibe_proof_auditor/compare_eval.py vibe_proof_auditor/render_report.py
+python3 -m py_compile vibe_proof_auditor/*.py
 python3 -m unittest discover -s tests -v
 ```
 
@@ -195,6 +199,7 @@ python3 -m unittest discover -s tests -v
 | Planted evals | `evals/` |
 | JSON / SARIF / baseline | `vibe_proof_auditor/validate_report.py`, `vibe_proof_auditor/compare_eval.py` |
 | Harden via Antigravity (`agy`) | `vibe_proof_auditor/harden.py`, `./install.sh` |
+| Snapshot JSON / security candidate search | `vibe_proof_auditor/snapshot.py`, `vibe_proof_auditor/security_scan.py` |
 | Native AGY `demo-skill` fixture | `evals/fixtures/skill-docs/SKILL.md`, `./install.sh` |
 
 ## Related skills

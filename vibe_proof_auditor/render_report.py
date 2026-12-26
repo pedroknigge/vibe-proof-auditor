@@ -13,18 +13,28 @@ import re
 import sys
 from pathlib import Path
 
-META_LABELS = (
-    "Project",
-    "Date",
-    "Skill version",
-    "Mode",
-    "Audit mode",
-    "Product type",
-    "Overall Score",
-    "Evidence coverage",
-    "Status",
-    "Stage note",
+from vibe_proof_auditor.parser import (
+    META_LABELS,
+    is_sep_row,
+    norm_heading,
+    parse_meta,
+    parse_tables,
+    split_cells,
+    strip_inline_md,
 )
+
+CODE_RE = re.compile(r"`([^`]+)`")
+STRONG_RE = re.compile(r"\*\*([^*]+)\*\*")
+EM_RE = re.compile(r"(?<!\*)\*([^*]+)\*(?!\*)")
+HEADING_RE = re.compile(r"^(#{2,6})\s+(.+)$")
+META_SKIP_RE = re.compile(r"^\*\*([^:*]+):\*\*\s+")
+DUNK_RE = re.compile(r"^\*\*(P[012])\b")
+UL_RE = re.compile(r"^[-*]\s+(.+)$")
+OL_RE = re.compile(r"^(\d+)\.\s+(.+)$")
+OL_ITEM_RE = re.compile(r"^\d+\.\s+(.+)$")
+SLUG_RE = re.compile(r"[^a-z0-9]+")
+SCORE_RE = re.compile(r"(\d+(?:\.\d+)?)")
+KICKER_RE = re.compile(r"^[-*]\s*verdict:\s*(.+)$", re.IGNORECASE | re.MULTILINE)
 
 SKIP_BODY_HEADINGS = {
     "category scores",
@@ -48,76 +58,15 @@ def esc(text: str) -> str:
 
 def inline(text: str) -> str:
     text = esc(text)
-    text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
-    text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
+    text = CODE_RE.sub(r"<code>\1</code>", text)
+    text = STRONG_RE.sub(r"<strong>\1</strong>", text)
+    text = EM_RE.sub(r"<em>\1</em>", text)
     return text
 
 
-def strip_inline_md(text: str) -> str:
-    text = text.strip()
-    text = re.sub(r"^`+|`+$", "", text)
-    text = re.sub(r"\*\*", "", text)
-    return text.strip()
-
-
-def norm_heading(text: str) -> str:
-    text = re.sub(r"\s+", " ", text).strip().lower()
-    return re.sub(r"\s*\(.*\)$", "", text)
-
-
-def split_cells(line: str) -> list[str]:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
-
-
-def is_sep_row(cells: list[str]) -> bool:
-    return bool(cells) and all(
-        re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells
-    )
-
-
-def parse_meta(md: str) -> dict[str, str]:
-    meta: dict[str, str] = {}
-    for label in META_LABELS:
-        m = re.search(
-            rf"^\*\*{re.escape(label)}:\*\*\s*(.+?)\s*$",
-            md,
-            re.MULTILINE,
-        )
-        if m:
-            meta[label] = strip_inline_md(m.group(1))
-    return meta
-
-
-def parse_tables(md: str) -> dict[str, list[list[str]]]:
-    """Map lowercase heading → table rows (header first)."""
-    tables: dict[str, list[list[str]]] = {}
-    heading = ""
-    lines = md.splitlines()
-    i = 0
-    while i < len(lines):
-        h = re.match(r"^#{2,6}\s+(.+)$", lines[i])
-        if h:
-            heading = norm_heading(h.group(1))
-            i += 1
-            continue
-        if lines[i].lstrip().startswith("|") and heading:
-            rows: list[list[str]] = []
-            while i < len(lines) and lines[i].lstrip().startswith("|"):
-                cells = split_cells(lines[i])
-                if not is_sep_row(cells):
-                    rows.append(cells)
-                i += 1
-            if rows:
-                tables[heading] = rows
-            continue
-        i += 1
-    return tables
-
-
 def score_number(raw: str) -> float | None:
-    m = re.search(r"(\d+(?:\.\d+)?)", raw or "")
-    return float(m.group(1)) if m else None
+    match = SCORE_RE.search(raw or "")
+    return float(match.group(1)) if match else None
 
 
 def mark_class(status: str) -> str:
@@ -238,7 +187,7 @@ def md_body_html(md: str) -> str:
     while i < len(lines) and (not lines[i].strip() or lines[i].startswith("# ")):
         i += 1
     while i < len(lines):
-        m = re.match(r"^\*\*([^:*]+):\*\*\s+", lines[i])
+        m = META_SKIP_RE.match(lines[i])
         if m and m.group(1) in META_LABELS:
             i += 1
             continue
@@ -254,14 +203,14 @@ def md_body_html(md: str) -> str:
         para = []
         html_p = f"<p>{inline(text)}</p>"
         if in_dunks:
-            pri = re.match(r"^\*\*(P[012])\b", text)
+            pri = DUNK_RE.match(text)
             if pri:
                 html_p = f'<div class="dunk dunk-{pri.group(1).lower()}">{html_p}</div>'
         out.append(html_p)
 
     while i < len(lines):
         line = lines[i]
-        heading = re.match(r"^(#{2,6})\s+(.+)$", line)
+        heading = HEADING_RE.match(line)
         if heading:
             flush_para()
             level = len(heading.group(1))
@@ -271,7 +220,7 @@ def md_body_html(md: str) -> str:
             in_dunks = key.startswith("why this dunks")
             if not skip:
                 tag = f"h{min(level, 4)}"
-                slug = re.sub(r"[^a-z0-9]+", "-", key).strip("-")
+                slug = SLUG_RE.sub("-", key).strip("-")
                 out.append(f'<{tag} id="{esc(slug)}">{inline(title)}</{tag}>')
             i += 1
             continue
@@ -313,16 +262,16 @@ def md_body_html(md: str) -> str:
                 )
             continue
 
-        ul = re.match(r"^[-*]\s+(.+)$", line)
-        ol = re.match(r"^(\d+)\.\s+(.+)$", line)
+        ul = UL_RE.match(line)
+        ol = OL_RE.match(line)
         if ul or ol:
             flush_para()
             ordered = bool(ol)
             tag = "ol" if ordered else "ul"
             items: list[str] = []
             while i < len(lines):
-                um = re.match(r"^[-*]\s+(.+)$", lines[i])
-                om = re.match(r"^\d+\.\s+(.+)$", lines[i])
+                um = UL_RE.match(lines[i])
+                om = OL_ITEM_RE.match(lines[i])
                 if ordered and om:
                     items.append(f"<li>{inline(om.group(1))}</li>")
                 elif not ordered and um:
@@ -692,7 +641,7 @@ def render_html(md: str) -> str:
     score = "—" if overall is None else f"{overall:g}"
     name = project_name(meta.get("Project", ""))
     kicker = ""
-    m = re.search(r"(?im)^[-*]\s*verdict:\s*(.+)$", md)
+    m = KICKER_RE.search(md)
     if m:
         kicker = f'<p class="hero-kicker">{inline(m.group(1))}</p>'
     stage_note = meta.get("Stage note", "")

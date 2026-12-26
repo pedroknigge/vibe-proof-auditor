@@ -130,6 +130,12 @@ class InstallScriptTests(unittest.TestCase):
                 self.assertTrue(
                     (dest / "references" / "claim-provenance.md").is_file(), dest
                 )
+                self.assertTrue(
+                    (dest / "vibe_proof_auditor" / "snapshot.py").is_file(), dest
+                )
+                self.assertTrue(
+                    (dest / "vibe_proof_auditor" / "security_scan.py").is_file(), dest
+                )
                 for cache in (".venv", ".pytest_cache", ".mypy_cache", ".ruff_cache"):
                     self.assertFalse((dest / cache).exists(), f"{cache} in {dest}")
             for dest in demo_dests:

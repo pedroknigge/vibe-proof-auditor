@@ -1,12 +1,12 @@
 # Security deep (patterns, not a second gate list)
 
-Load in **Deep** mode when scoring Security. Item marks stay in `references/checklist.md`. Thresholds stay in `references/gates.md`. This file is a **search playbook**: vibe-coding failure modes mapped to OWASP, with commands.
+Load in **Deep** mode when scoring Security, by `##` section. Item marks stay in `references/checklist.md`. Thresholds stay in `references/gates.md`. This file is a **search playbook**: vibe-coding failure modes mapped to OWASP.
 
 Do not treat a finding here as a new scored mega-item. Map each hit onto the matching checklist row (AuthZ, secrets, injection, …). Searches only locate candidate paths: read the call chain and use a request or failure test when practical. A missing pattern is not evidence for Pass.
 
-Run from the project root. If a command fails, record `insufficient evidence` on affected checklist items.
+Run `python3 -m vibe_proof_auditor.security_scan <project> --json` once from the skill root (`PYTHONPATH` = skill dir). Read hits whose `section` matches this heading, then follow the call chain. If the scanner fails, run the bash fallback in that section. If a command fails, record `insufficient evidence` on affected checklist items.
 
-Assume `rg` (ripgrep). Substitute `grep -R` if needed.
+Assume `rg` (ripgrep) for fallback commands. Substitute `grep -R` if needed.
 
 ---
 

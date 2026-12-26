@@ -1,6 +1,6 @@
 # Testing signal probes
 
-Use with Testing rows in `checklist.md`. Choose the narrowest test boundary that can expose the risk; E2E is valuable for connected behavior, while an isolated unit test can catch a pure algorithm's edge cases. Do not require tests to precede code, delete existing unit tests as a blanket rule, or require E2E as the sole mechanism. Judge tests by the bugs they can detect.
+Use with Testing rows in `checklist.md`. Load this file by `##` section. Choose the narrowest test boundary that can expose the risk; E2E is valuable for connected behavior, while an isolated unit test can catch a pure algorithm's edge cases. Do not require tests to precede code, delete existing unit tests as a blanket rule, or require E2E as the sole mechanism. Judge tests by the bugs they can detect.
 
 ## Critical flow and realistic scenario
 

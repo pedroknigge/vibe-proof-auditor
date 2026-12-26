@@ -1,6 +1,6 @@
 # Agent harness probes
 
-Use only when the audited product assembles model requests, manages tools/context, compacts history, or dispatches agents. A project that merely calls an LLM endpoint for one feature is not automatically an agent harness. Apply the two harness-specific Performance rows in `checklist.md` only to surfaces the project owns.
+Use only when the audited product assembles model requests, manages tools/context, compacts history, or dispatches agents. Load this file by `##` section. A project that merely calls an LLM endpoint for one feature is not automatically an agent harness. Apply the two harness-specific Performance rows in `checklist.md` only to surfaces the project owns.
 
 ## Cost per completed task — `harness-cost-unmeasured`
 

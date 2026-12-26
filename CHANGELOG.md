@@ -4,7 +4,7 @@
 - Deep audits run `python3 -m vibe_proof_auditor.snapshot` and `python3 -m vibe_proof_auditor.security_scan` once. Snapshot JSON records tree facts, lockfiles, CI, inferred tests, git state, and gitleaks/audit exit codes. Security hits are leads, not marks.
 - Fan-out children load one checklist category, `scoring.md`, and the matching playbook section. Playbooks are read by `##` heading unless the host cannot partial-read.
 - The validator no longer imports the HTML renderer. Checklist inventory is cached, report parse helpers live in `parser.py`, and hot regexes are compiled. Scoring, gates, and the report format are unchanged.
-- CI pins ruff 0.17.8, mypy 2.5.0, pytest 9.2.0, and pytest-cov 7.1.0; checkout and setup-python move to v7 with pip cache.
+- CI pins ruff 0.17.8, mypy 1.19.1, pytest 8.4.2, and pytest-cov 7.1.0 so the Python 3.9 matrix still installs; checkout and setup-python move to v7 with pip cache.
 
 ## 1.4.0
 

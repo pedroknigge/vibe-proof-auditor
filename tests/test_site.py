@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """site/ is a static page: its version, links, ids and facts must be true."""
+
 from __future__ import annotations
 
 import re
@@ -39,7 +40,9 @@ class SiteTests(unittest.TestCase):
     def test_version_is_the_release_version(self) -> None:
         for name, text in (("index.html", self.html), ("llms.txt", self.llms)):
             named = set(re.findall(r"\b\d+\.\d+\.\d+\b", text))
-            self.assertEqual(named, {self.version}, f"update the version in site/{name}")
+            self.assertEqual(
+                named, {self.version}, f"update the version in site/{name}"
+            )
         self.assertIn(f'"softwareVersion": "{self.version}"', self.html)
 
     def test_links_and_ids_resolve(self) -> None:

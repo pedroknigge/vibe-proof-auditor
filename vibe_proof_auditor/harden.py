@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the audit remediation loop through a chosen harness (`agy`, `grok`, `claude`, `cursor`).
+"""Run the audit remediation loop through a chosen harness (`agy`, `fx`, `grok`, `claude`, `cursor`).
 
 Executes closed-loop remediation where the agent writes tests, patches code, and verifies execution autonomously.
 
@@ -27,8 +27,9 @@ PROMPT_ADAPTERS: dict[str, tuple[str, list[str]]] = {
     "claude": ("claude", ["--acceptEdits"]),
     "cursor": ("cursor-agent", ["--mode", "auto-edit"]),
 }
-ADAPTERS = ("agy", *PROMPT_ADAPTERS)
+ADAPTERS = ("agy", "fx", *PROMPT_ADAPTERS)
 BINARIES = {name: spec[0] for name, spec in PROMPT_ADAPTERS.items()}
+BINARIES["fx"] = "fx"
 
 
 def extract_remediation_prompt(markdown: str) -> str:
@@ -68,6 +69,16 @@ def build_adapter_argv(
         if skip_permissions:
             argv.append("--dangerously-skip-permissions")
         argv.append(prompt)
+        return argv
+    # fx rejects -p and has no --cwd; the subprocess already runs in the project.
+    if adapter == "fx":
+        argv = ["fx", "ask"]
+        if model:
+            argv.extend(["--model", model])
+        if effort:
+            argv.extend(["--effort", effort])
+        argv.append("--full-access" if skip_permissions else "--auto")
+        argv.extend(["--", prompt])
         return argv
     if adapter not in PROMPT_ADAPTERS:
         raise ValueError(f"Unknown adapter: {adapter}")
@@ -114,12 +125,12 @@ def main(argv: list[str] | None = None) -> int:
         "--effort",
         default=None,
         choices=("low", "medium", "high"),
-        help="Pass through to agy --effort",
+        help="Pass through to agy or fx --effort",
     )
     parser.add_argument(
         "--dangerously-skip-permissions",
         action="store_true",
-        help="Pass through to agy (off by default)",
+        help="Pass through to agy, or map to fx --full-access (off by default; fx otherwise uses --auto)",
     )
     parser.add_argument("--version", action="version", version=VERSION)
     args = parser.parse_args(argv)

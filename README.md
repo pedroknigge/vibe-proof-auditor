@@ -30,9 +30,17 @@ You do not memorize it. The agent walks the checklist, scores with evidence, and
 
 Shipping is the easy part. Six months later — when someone who did not write it has to change it — is the rest of the test. That is in the checklist too.
 
-Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).
+Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, Vercel fx, and 70+ more).
 
 ## Install (all your agents, all projects)
+
+Paste this into your coding agent:
+
+```
+Install vibe-proof-auditor for this machine. Prefer `npx skills add pedroknigge/vibe-proof-auditor -g -y`. For Antigravity, also pass `-a antigravity -a antigravity-cli`, or run `./install.sh` from a clone. For Vercel fx, the skill must land in `~/.agents/skills/vibe-proof-auditor` (or `.agents/skills/vibe-proof-auditor` in the project). Invoke it as `$vibe-proof-auditor` in fx, or `/vibe-proof-auditor` in other agents. After an audit, harden with `python3 -m vibe_proof_auditor.harden --adapter fx ./vibe-proof-audit-report.md` when the user asks.
+```
+
+Then run the matching platform command:
 
 ```bash
 npx skills add pedroknigge/vibe-proof-auditor -g -y
@@ -46,7 +54,15 @@ npx skills add pedroknigge/vibe-proof-auditor -g -y -a antigravity -a antigravit
 ./install.sh
 ```
 
-`-g` = global (home directory, every project). Omit it to install only in the current repo. `-y` skips prompts. The CLI auto-detects installed agents and **symlinks** them to one copy, so updates are a single pull. `./install.sh` lands the auditor in `~/.agents/skills` plus the Gemini/Antigravity trees (`config/skills`, `antigravity-cli/skills`, `antigravity/skills`) so you do not hand-symlink for `agy`.
+Vercel fx (`fx`) reads `~/.agents/skills` and `.agents/skills`. The Skills CLI and `./install.sh` already write that tree. Target fx explicitly with:
+
+```bash
+npx skills add pedroknigge/vibe-proof-auditor -g -y -a fx
+# or:
+./install.sh
+```
+
+`-g` = global (home directory, every project). Omit it to install only in the current repo. `-y` skips prompts. The CLI auto-detects installed agents and **symlinks** them to one copy, so updates are a single pull. `./install.sh` lands the auditor in `~/.agents/skills` plus the Gemini/Antigravity trees (`config/skills`, `antigravity-cli/skills`, `antigravity/skills`) so you do not hand-symlink for `agy`. fx reads the `.agents/skills` copy; invoke it as `$vibe-proof-auditor`.
 
 The same installer materializes the testless `demo-skill` fixture as a direct AGY child in both native roots:
 
@@ -78,6 +94,7 @@ After a Skills CLI update, run `./install.sh` again to refresh the direct AGY `d
 In any supported agent:
 
 - `/vibe-proof-auditor`
+- `$vibe-proof-auditor` in Vercel fx
 - “vibe-proof this repo”
 - “auditar proyecto”
 - “listo para prod”
@@ -85,15 +102,17 @@ In any supported agent:
 
 Point it at a project path. Deep mode is the default. Say “quick” / “rápido” for an evidence-backed triage without a production verdict (file count does not switch modes). If the host can spawn parallel agents, Deep fans out independent categories and merges once — same gates, one verdict. Prototype and MVP still run the production gates; the **stage note** says whether `BLOCKED` was expected. The write-up includes per-item evidence, a senior summary, and a plain-language **Why this dunks** section.
 
-After an audit, harden without pasting the remediation prompt by hand into Antigravity:
+After an audit, harden without pasting the remediation prompt by hand:
 
 ```bash
 python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md
 # preview only:
 python3 -m vibe_proof_auditor.harden ./vibe-proof-audit-report.md --dry-run
+# Vercel fx:
+python3 -m vibe_proof_auditor.harden --adapter fx ./vibe-proof-audit-report.md
 ```
 
-Or tell the agent: “harden with agy”. That runs the report’s Remediation Prompt via `agy -p --add-dir <project>`.
+Or tell the agent: “harden with agy” or “harden with fx”. Antigravity runs the report’s Remediation Prompt via `agy --print --add-dir <project>`. fx runs `fx ask --auto` with optional `--model` and `--effort`, then `--` and the prompt. Pass `--dangerously-skip-permissions` only when you explicitly want fx `--full-access`.
 
 Every Deep audit writes markdown + JSON at the project root (HTML opens only on an interactive TTY). Current-version reports include a Checklist evidence row for every scored item, reconciled with the census by the validator:
 
@@ -119,7 +138,7 @@ npx skills use pedroknigge/vibe-proof-auditor
 git clone https://github.com/pedroknigge/vibe-proof-auditor.git ~/.grok/skills/vibe-proof-auditor
 ```
 
-Symlink or copy that folder into the skills directory of each agent you use (`~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, …). Prefer `npx skills add` so updates stay one command.
+Copy that folder into the skills directory of each agent you use (`~/.agents/skills/` for fx, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, …). Prefer a real copy for fx: it does not follow every symlink. Prefer `npx skills add` so updates stay one command.
 
 ## Layout
 
@@ -139,7 +158,7 @@ vibe-proof-auditor/
 │   ├── snapshot.py               # Compact tree / lockfile / tool JSON
 │   ├── security_scan.py          # One-process candidate search
 │   └── harden.py                 # Remediation Prompt → chosen CLI
-├── install.sh                    # Agents + Antigravity (agy) skill dirs
+├── install.sh                    # Agents + Antigravity (agy) skill dirs; fx reads .agents/skills
 ├── evals/                        # Planted fixtures + expected manifests
 │   └── fixtures/skill-docs/      # historical demo-skill 1.0.1; native AGY, intentionally testless
 ├── tests/
@@ -198,7 +217,7 @@ python3 -m unittest discover -s tests -v
 | One worked report | `references/example-report.md` (`docs/example-report.html`) |
 | Planted evals | `evals/` |
 | JSON / SARIF / baseline | `vibe_proof_auditor/validate_report.py`, `vibe_proof_auditor/compare_eval.py` |
-| Harden via Antigravity (`agy`) | `vibe_proof_auditor/harden.py`, `./install.sh` |
+| Harden via Antigravity (`agy`) or Vercel fx | `vibe_proof_auditor/harden.py`, `./install.sh` |
 | Snapshot JSON / security candidate search | `vibe_proof_auditor/snapshot.py`, `vibe_proof_auditor/security_scan.py` |
 | Native AGY `demo-skill` fixture | `evals/fixtures/skill-docs/SKILL.md`, `./install.sh` |
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Install vibe-proof-auditor into Agent Skills dirs, including Antigravity (agy).
+# Install vibe-proof-auditor into Agent Skills dirs, including Antigravity (agy)
+# and the shared ~/.agents/skills tree that Vercel fx reads.
 # `npx skills add` often lands in ~/.agents/skills but misses antigravity-cli —
 # this script closes that gap so you do not symlink by hand.
 set -euo pipefail
@@ -163,8 +164,12 @@ done < <(demo_agy_dests)
 
 echo "copied to $copied skill dir(s)"
 echo "generic: $base/.agents/skills/$NAME"
+echo "fx reads .agents/skills; invoke as \$vibe-proof-auditor"
 if command -v agy >/dev/null 2>&1; then
   echo "agy harden: python3 -m vibe_proof_auditor.harden path/to/vibe-proof-audit-report.md"
   echo "agy fixture: /$DEMO_NAME"
+fi
+if command -v fx >/dev/null 2>&1; then
+  echo "fx harden: python3 -m vibe_proof_auditor.harden --adapter fx path/to/vibe-proof-audit-report.md"
 fi
 echo "or: npx skills add pedroknigge/vibe-proof-auditor -g -y -a antigravity -a antigravity-cli"

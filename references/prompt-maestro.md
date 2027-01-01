@@ -21,11 +21,11 @@ Rules:
 9. In Deep mode write vibe-proof-audit-report.md including Checklist evidence for every scored row, Mark census, Evidence coverage, and Findings. Run `python3 -m vibe_proof_auditor.validate_report vibe-proof-audit-report.md --json vibe-proof-audit-report.json`; resolve missing evidence and arithmetic errors. Then render HTML. Open HTML only on a TTY with CI unset.
 10. Per-category mark counts must sum (see references/scoring.md). The validator checks row coverage and recomputes scores, overall, coverage, verdict, and stage note; it does not independently prove the code behavior.
 11. After technical detail, write "Why this dunks" (or "Why this matters" if the user asked professional). Keep the senior evidence.
-12. If the user asks to harden / use agy / antigravity after a report exists, run `python3 -m vibe_proof_auditor.harden <report.md>` (or `--dry-run`). Use the report Remediation Prompt. If `agy` is missing, fall back to copy-paste and point at `./install.sh`.
+12. If the user asks to harden / use agy / antigravity / fx after a report exists, run `python3 -m vibe_proof_auditor.harden <report.md>` (or `--adapter fx`, or `--dry-run`). Use the report Remediation Prompt. fx runs as `fx ask --auto` unless `--dangerously-skip-permissions` maps to `--full-access`. If the chosen CLI is missing, fall back to copy-paste and point at `./install.sh`.
 ```
 
 ## Cursor / AGENTS.md variant
 
 ```
-Before calling a change production-ready, require a Deep vibe-proof-auditor pass: load this skill's references/checklist.md, references/scoring.md, and references/gates.md; mark every scored row with evidence; emit the report format in SKILL.md. Do not Fail unverifiable human-only claims. Do not treat a working demo as Pass. Do not invent verdict words or stage notes. Do not loosen gates for Prototype or MVP. After BLOCKED / NEEDS HARDENING, use `python3 -m vibe_proof_auditor.harden vibe-proof-audit-report.md` when explicitly asked to harden.
+Before calling a change production-ready, require a Deep vibe-proof-auditor pass: load this skill's references/checklist.md, references/scoring.md, and references/gates.md; mark every scored row with evidence; emit the report format in SKILL.md. Do not Fail unverifiable human-only claims. Do not treat a working demo as Pass. Do not invent verdict words or stage notes. Do not loosen gates for Prototype or MVP. After BLOCKED / NEEDS HARDENING, use `python3 -m vibe_proof_auditor.harden vibe-proof-audit-report.md` (or `--adapter fx`) when explicitly asked to harden.
 ```

@@ -84,6 +84,45 @@ class HardenTests(unittest.TestCase):
         self.assertIn("--dangerously-skip-permissions", argv)
         self.assertEqual(argv[-1], "fix the P0")
 
+    def test_build_adapter_fx_defaults_to_auto(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            argv = harden.build_adapter_argv(
+                "fx",
+                "fix the P0",
+                project=project,
+                model=None,
+                effort=None,
+                skip_permissions=False,
+            )
+        self.assertEqual(argv[:2], ["fx", "ask"])
+        self.assertIn("--auto", argv)
+        self.assertNotIn("--full-access", argv)
+        self.assertNotIn("-p", argv)
+        self.assertNotIn("--cwd", argv)
+        self.assertNotIn("--model", argv)
+        self.assertNotIn("--effort", argv)
+        self.assertEqual(argv[-2:], ["--", "fix the P0"])
+
+    def test_build_adapter_fx_model_effort_and_full_access(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            argv = harden.build_adapter_argv(
+                "fx",
+                "-fix",
+                project=project,
+                model="google/gemini-4-neon",
+                effort="high",
+                skip_permissions=True,
+            )
+        self.assertEqual(argv[0], "fx")
+        self.assertEqual(argv[1], "ask")
+        self.assertEqual(argv[argv.index("--model") + 1], "google/gemini-4-neon")
+        self.assertEqual(argv[argv.index("--effort") + 1], "high")
+        self.assertIn("--full-access", argv)
+        self.assertNotIn("--auto", argv)
+        self.assertEqual(argv[-2:], ["--", "-fix"])
+
     def test_build_adapter_grok(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             project = Path(tmp)

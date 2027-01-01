@@ -14,6 +14,14 @@ Do not use it for architecture-principle ranking (`arquitectura-software-analyze
 
 ## Install
 
+Paste this into your coding agent:
+
+```
+Install vibe-proof-auditor for this machine. Prefer `npx skills add pedroknigge/vibe-proof-auditor -g -y`. For Antigravity, also pass `-a antigravity -a antigravity-cli`, or run `./install.sh` from a clone. For Vercel fx, the skill must land in `~/.agents/skills/vibe-proof-auditor` (or `.agents/skills/vibe-proof-auditor` in the project). Invoke it as `$vibe-proof-auditor` in fx, or `/vibe-proof-auditor` in other agents. After an audit, harden with `python3 -m vibe_proof_auditor.harden --adapter fx ./vibe-proof-audit-report.md` when the user asks.
+```
+
+Then run the matching platform command:
+
 ```
 npx skills add pedroknigge/vibe-proof-auditor -g -y
 ```
@@ -22,6 +30,13 @@ Antigravity (`agy`) often needs explicit agents:
 
 ```
 npx skills add pedroknigge/vibe-proof-auditor -g -y -a antigravity -a antigravity-cli
+./install.sh
+```
+
+Vercel fx (`fx`) reads `~/.agents/skills` and `.agents/skills`. Target fx explicitly with:
+
+```
+npx skills add pedroknigge/vibe-proof-auditor -g -y -a fx
 ./install.sh
 ```
 
@@ -38,6 +53,7 @@ After a Skills CLI update, run `./install.sh` again to refresh the direct AGY `d
 In any supported coding agent:
 
 - `/vibe-proof-auditor`
+- `$vibe-proof-auditor` in Vercel fx
 - “vibe-proof this repo”
 - “auditar proyecto”
 - “listo para prod”
@@ -128,10 +144,11 @@ Harden with a chosen harness (default adapter: agy):
 
 ```
 python3 -m vibe_proof_auditor.harden --adapter agy ./vibe-proof-audit-report.md
+python3 -m vibe_proof_auditor.harden --adapter fx ./vibe-proof-audit-report.md
 python3 -m vibe_proof_auditor.harden --dry-run ./vibe-proof-audit-report.md
 ```
 
-Supported adapters: `agy`, `grok`, `claude`, `cursor`.
+Supported adapters: `agy`, `fx`, `grok`, `claude`, `cursor`. fx runs `fx ask --auto` with optional `--model` and `--effort`, then `--` and the prompt. `--dangerously-skip-permissions` maps to fx `--full-access` only when set.
 
 ## Limits
 

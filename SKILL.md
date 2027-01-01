@@ -44,7 +44,7 @@ A production-readiness or anti-vibe audit of a project path. Catch the public du
 - **Deep** (default): key files, full checklist, concrete evidence.
 - **Quick**: only when the user says "quick" / "rápido". Snapshot + top 5 evidence-backed gaps, ≤15 reads. Skip `security-deep.md` and declare that skip. This is triage: do not calculate scores, issue production gates, or claim `READY` from an incomplete checklist. A formal scored report requires Deep. File count does **not** switch modes.
 - **Remediation**: after an audit, only if asked. Prompt default; edit repo only when asked.
-- **Hardening (agy):** when the user says `harden` / `hardening` / `agy` / `antigravity` after a report exists, run `python3 -m vibe_proof_auditor.harden --adapter <agy|grok|claude|cursor> <project>/vibe-proof-audit-report.md` (optional `--dry-run`, `--effort high`). That extracts the Remediation Prompt and executes it via Antigravity CLI (`agy -p --add-dir <project>`). If `agy` is missing, print the install hint and fall back to the copy-paste prompt — do not invent a second rubric. Editing the target repo is allowed only on this explicit harden ask.
+- **Hardening:** when the user says `harden` / `hardening` / `agy` / `antigravity` / `fx` after a report exists, run `python3 -m vibe_proof_auditor.harden --adapter <agy|fx|grok|claude|cursor> <project>/vibe-proof-audit-report.md` (optional `--dry-run`, `--effort high`). That extracts the Remediation Prompt and executes it via the chosen CLI. Antigravity uses `agy --print --add-dir <project>`. Vercel fx uses `fx ask --auto` (or `--full-access` only when `--dangerously-skip-permissions` is set), optional `--model` / `--effort`, then `--` and the prompt; the process already runs in the project directory. fx reads `~/.agents/skills` and `.agents/skills`; invoke the skill as `$vibe-proof-auditor`. If the chosen CLI is missing, print the install hint and fall back to the copy-paste prompt — do not invent a second rubric. Editing the target repo is allowed only on this explicit harden ask.
 - **Baseline**: only when the user says baseline / regresión and a previous JSON exists. Does not skip gates on the current tree; it diffs Fail rows.
 
 ## Parallelism
@@ -159,10 +159,10 @@ When the audit detects severe vulnerabilities, include the relevant prompts belo
 - `vibe_proof_auditor.validate_report` — per-item ledger / census / scores / verdict / stage note; `--json` / `--sarif`
 - `vibe_proof_auditor.compare_eval` — fixture expected.json vs report JSON; `--baseline`
 - `vibe_proof_auditor.render_report` — markdown → HTML (does not score)
-- `vibe_proof_auditor.harden --adapter <agy|grok|claude|cursor>` — Remediation Prompt → `agy -p` (Antigravity harden)
+- `vibe_proof_auditor.harden --adapter <agy|fx|grok|claude|cursor>` — Remediation Prompt → chosen CLI (`agy`, `fx ask`, `grok`, `claude`, `cursor-agent`)
 - `vibe_proof_auditor.snapshot` — compact tree / lockfile / tool JSON
 - `vibe_proof_auditor.security_scan` — one-process candidate search; hits are leads
-- `install.sh` — native Antigravity / `agy` dirs, including the direct `demo-skill` fixture
+- `install.sh` — native Antigravity / `agy` dirs, including the direct `demo-skill` fixture, plus `~/.agents/skills` which fx reads
 - `evals/` — planted fixtures + expected manifests
 - `assets/checklist-template.md` — cover
 - `assets/maintenance-policy-template.md` — stranger-handoff starter for audited repos

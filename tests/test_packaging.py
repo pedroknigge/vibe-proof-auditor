@@ -106,6 +106,7 @@ class InstallScriptTests(unittest.TestCase):
             home = Path(tmp)
             proc = run_installer(home, "--global")
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertIn("fx reads .agents/skills", proc.stdout)
 
             auditor_dests = [
                 home / ".agents" / "skills" / "vibe-proof-auditor",
